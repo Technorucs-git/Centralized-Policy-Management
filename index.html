@@ -906,6 +906,24 @@ background:radial-gradient(420px 260px at 80% 10%,rgba(61,139,242,.45),transpare
 .rtrow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center}
 .rtwhy{margin:6px 0 0;font-size:13.5px;color:var(--ink2);font-style:italic}
 @media (max-width:760px){.rtrow{grid-template-columns:40px minmax(0,1fr)}.rtrow>:last-child{grid-column:2}}
+
+/* ===== Round 12: Quiz Retake Approvals ===== */
+.rtkpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1100px){.rtkpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rtitem .pav{width:36px;height:36px}
+.rthead{display:flex;align-items:center;gap:14px;margin:14px 0 6px}
+.rtav{width:56px;height:56px;border-radius:50%;background:var(--tile);border:1px solid var(--line);flex:none}
+.rtfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+@media (max-width:900px){.rtfacts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rtatt{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--tile);display:flex;flex-direction:column;gap:8px}
+.rtarow{display:grid;grid-template-columns:90px minmax(0,1fr) 48px;gap:12px;align-items:center}
+.rtan{font-size:13px;color:var(--ink2);font-weight:600}
+.rtbar{position:relative;height:10px;border-radius:6px;background:var(--line)}
+.rtbar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--dng)}
+.rtbar i.ok{background:var(--g)}
+.rtpm{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:2px;background:var(--ink);opacity:.55}
+.rtsc{text-align:right;font-size:13.5px}.rtsc.bad{color:var(--dng)}.rtsc.ok{color:var(--g)}
+.rtreason{margin:0;padding:12px 14px;border-radius:12px;background:var(--redS);color:var(--ink);font-style:italic;border-left:3px solid var(--red)}
 </style>
 
 </head>
@@ -1220,11 +1238,10 @@ background:radial-gradient(420px 260px at 80% 10%,rgba(61,139,242,.45),transpare
           <div class="li duerow"><div class="duedate"><b>{{d.day}}</b><span>{{d.mon}}</span></div><div class="sp"><div class="lit">{{d.title}}</div><div class="lis">{{d.pending}} team members pending · {{d.left}}</div><div class="bar" style="margin-top: 8px"><i class="{{d.bc}}" style="width: {{d.pct}}%"></i></div></div><button class="btn btn-s btn-sm" onClick="{{d.remind}}" disabled="{{d.done}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.bell}}"></path></svg>{{d.lbl}}</button></div>
         </sc-for>
       </div>
-      <p class="cs" style="margin-top: 12px">Reminders go by email to internal staff; external staff see them when they sign in with their Employee ID.</p>
     </section>
   </div>
   <section class="card">
-    <div class="ch"><div><h2 class="ct">Quiz retake requests</h2><p class="cs">Team members who used all 5 quiz attempts and are asking for one more</p></div><sc-if value="{{rtHasPending}}"><span class="chip chip-a">{{rtPendingN}} waiting</span></sc-if></div>
+    <div class="ch"><div><h2 class="ct">Quiz retake requests</h2><p class="cs">Team members who used all 5 quiz attempts and are asking for one more</p></div><div class="row"><sc-if value="{{rtHasPending}}"><span class="chip chip-a">{{rtPendingN}} waiting</span></sc-if><button class="btn btn-s btn-sm" onClick="{{goRetakes}}">Open Quiz Retake Approvals</button></div></div>
     <div class="list">
       <sc-for list="{{retakeRows}}" as="t" hint-placeholder-count="2">
         <div class="li rtrow"><img class="pav" src="{{t.av}}" alt=""><div class="sp"><div class="lit">{{t.n}} · {{t.title}}</div><div class="lis">Failed {{t.used}} of {{t.used}} attempts · last score {{t.last}}% · requested {{t.on}}</div><p class="rtwhy">“{{t.reason}}”</p></div>
@@ -1565,7 +1582,7 @@ background:radial-gradient(420px 260px at 80% 10%,rgba(61,139,242,.45),transpare
           <div class="li"><span class="ackn ok">1</span><div><div class="lit">Upload or write</div><div class="lis">Review and edit the content in the editor</div></div></div>
           <div class="li"><span class="ackn">2</span><div><div class="lit">Management approval</div><div class="lis">Approvers approve, or return it with comments</div></div></div>
           <div class="li"><span class="ackn">3</span><div><div class="lit">Published</div><div class="lis">The approved version becomes current; older versions stay in history</div></div></div>
-          <div class="li"><span class="ackn">4</span><div><div class="lit">Notify the audience</div><div class="lis">Assigned users are emailed; external users see it when they sign in with their Employee ID</div></div></div>
+          <div class="li"><span class="ackn">4</span><div><div class="lit">Notify the audience</div><div class="lis">Assigned users are notified by email</div></div></div>
         </div>
       </section>
     </div>
@@ -1613,6 +1630,63 @@ background:radial-gradient(420px 260px at 80% 10%,rgba(61,139,242,.45),transpare
         </sc-if>
       </sc-if>
       <sc-if value="{{qs.none}}"><div class="empty">Select a submission to review it.</div></sc-if>
+    </section>
+  </div>
+</sc-if>
+
+<!-- ============ QUIZ RETAKE APPROVALS ============ -->
+<sc-if value="{{v.retakes}}" hint-placeholder-val="{{ false }}">
+  <div class="kpis rtkpis">
+    <div class="kpi"><img class="kpi3d" src="{{ICON3D.clock}}" alt=""><div class="kpitop"><span class="kpilbl">Awaiting your decision</span></div><span class="kpival">{{rt.pendingN}}</span><span class="kpisub">Oldest request {{rt.oldest}}</span></div>
+    <div class="kpi"><img class="kpi3d" src="{{ICON3D.checkCircle}}" alt=""><div class="kpitop"><span class="kpilbl">Approved</span></div><span class="kpival">{{rt.approvedN}}</span><span class="kpisub">One extra attempt each</span></div>
+    <div class="kpi"><img class="kpi3d" src="{{ICON3D.alert}}" alt=""><div class="kpitop"><span class="kpilbl">Declined</span></div><span class="kpival">{{rt.declinedN}}</span><span class="kpisub">No further attempts</span></div>
+    <div class="kpi"><img class="kpi3d" src="{{ICON3D.refresh}}" alt=""><div class="kpitop"><span class="kpilbl">Total requests</span></div><span class="kpival">{{rt.totalN}}</span><span class="kpisub">After 5 failed attempts</span></div>
+  </div>
+  <div class="g21" style="grid-template-columns: minmax(0, 1fr) minmax(0, 2fr)">
+    <section class="card">
+      <div class="seg" style="margin-bottom: 12px"><button class="{{rt.fPending}}" onClick="{{rt.setPending}}">Pending ({{rt.pendingN}})</button><button class="{{rt.fDecided}}" onClick="{{rt.setDecided}}">Decided</button><button class="{{rt.fAll}}" onClick="{{rt.setAll}}">All</button></div>
+      <div class="search" style="margin-bottom: 12px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.search}}"></path></svg><input class="inp" aria-label="Search requests" placeholder="Search name, Employee ID or policy" value="{{rt.q}}" onChange="{{rt.setQ}}"></div>
+      <sc-for list="{{rt.list}}" as="t" hint-placeholder-count="3">
+        <button class="qitem rtitem {{t.cls}}" onClick="{{t.pick}}">
+          <div class="row"><span class="code sp">{{t.id}}</span><span class="{{t.chipCls}}">{{t.status}}</span></div>
+          <div class="row" style="margin-top: 8px; gap: 10px"><img class="pav" src="{{t.av}}" alt=""><div class="sp"><div class="lit">{{t.n}}</div><div class="lis">{{t.title}}</div></div></div>
+          <div class="lis" style="margin-top: 6px">Requested {{t.on}} · last score {{t.last}}%</div>
+        </button>
+      </sc-for>
+      <sc-if value="{{rt.empty}}"><div class="empty">{{rt.emptyTxt}}</div></sc-if>
+    </section>
+    <section class="card">
+      <sc-if value="{{rs.has}}">
+        <div class="row"><span class="code">{{rs.id}} · {{rs.pid}}</span><span class="{{rs.chipCls}}">{{rs.status}}</span></div>
+        <div class="rthead"><img class="rtav" src="{{rs.av}}" alt=""><div><h2 class="pvtitle" style="font-size: 26px; margin: 0">{{rs.n}}</h2><p class="cs" style="margin: 2px 0 0">Employee ID {{rs.empId}} · {{rs.dept}} · {{rs.site}}</p></div></div>
+        <div class="rtfacts">
+          <div class="fact"><span>Policy</span><b>{{rs.title}}</b></div>
+          <div class="fact"><span>Quiz</span><b>{{rs.qn}} questions · pass mark {{rs.passMark}}%</b></div>
+          <div class="fact"><span>Attempts used</span><b>{{rs.used}}</b></div>
+          <div class="fact"><span>Best score</span><b>{{rs.best}}%</b></div>
+          <div class="fact"><span>Requested on</span><b>{{rs.on}}</b></div>
+          <div class="fact"><span>Previous extra attempts</span><b>{{rs.extraTxt}}</b></div>
+        </div>
+        <div class="fl" style="margin-top: 18px"><span class="lbl">Attempt history</span>
+          <div class="rtatt">
+            <sc-for list="{{rs.attempts}}" as="a" hint-placeholder-count="5">
+              <div class="rtarow"><span class="rtan">Attempt {{a.n}}</span><div class="rtbar"><i class="{{a.cls}}" style="width: {{a.w}}%"></i><span class="rtpm" style="left: {{rs.passMark}}%"></span></div><b class="rtsc {{a.cls}}">{{a.sc}}%</b></div>
+            </sc-for>
+            <p class="cs" style="margin: 6px 0 0">The marker on each bar shows the {{rs.passMark}}% pass mark.</p>
+          </div>
+        </div>
+        <div class="fl" style="margin-top: 16px"><span class="lbl">Reason from the employee</span><p class="rtreason">“{{rs.reason}}”</p></div>
+        <div class="row" style="margin-top: 12px"><button class="btn btn-s btn-sm" onClick="{{rs.openPolicy}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.eye}}"></path></svg>Open policy</button><span class="cs">Approving unlocks one more attempt. If the employee fails again, they need to send a new request.</span></div>
+        <sc-if value="{{rs.isPending}}">
+          <div class="fl" style="margin-top: 18px"><label for="rtN">Comments</label><textarea id="rtN" class="inp" rows="3" value="{{rs.note}}" onChange="{{rs.setNote}}" placeholder="Optional when approving · required when declining"></textarea></div>
+          <sc-if value="{{rs.noteErr}}"><p class="err">Add a comment so the employee knows why the request was declined.</p></sc-if>
+          <div class="wfoot"><span></span><div class="row"><button class="btn btn-s" onClick="{{rs.decline}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.x}}"></path></svg>Decline request</button><button class="btn btn-g" onClick="{{rs.approve}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.checkCircle}}"></path></svg>Approve one more attempt</button></div></div>
+        </sc-if>
+        <sc-if value="{{rs.isDecided}}">
+          <div class="alertbar {{rs.decTone}}" style="margin-top: 18px"><svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="{{rs.decIcon}}"></path></svg><div class="grow"><b>{{rs.decTitle}}</b><br>{{rs.decNote}}</div></div>
+        </sc-if>
+      </sc-if>
+      <sc-if value="{{rs.none}}"><div class="empty">Select a request to review it.</div></sc-if>
     </section>
   </div>
 </sc-if>
@@ -1673,7 +1747,7 @@ background:radial-gradient(420px 260px at 80% 10%,rgba(61,139,242,.45),transpare
           <label class="swl"><input type="checkbox" checked="{{as.notify}}" onChange="{{asTg.notify}}">Email notification on assignment (internal users)</label>
           <div class="row"><label class="swl"><input type="checkbox" checked="{{as.r7}}" onChange="{{asTg.r7}}">Day 7</label><label class="swl"><input type="checkbox" checked="{{as.r14}}" onChange="{{asTg.r14}}">Day 14</label><label class="swl"><input type="checkbox" checked="{{as.r21}}" onChange="{{asTg.r21}}">Day 21 reminders</label></div>
           <label class="swl"><input type="checkbox" checked="{{as.esc}}" onChange="{{asTg.esc}}">Escalate to reporting manager after the final reminder</label>
-          <div class="alertbar a" style="font-size: 13px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.id}}"></path></svg><div class="grow">External users without email sign in with their Employee ID and password to read and acknowledge.</div></div>
+          
         </div>
       </div>
     </sc-if>
@@ -2338,9 +2412,9 @@ var PERSONA_AV={'Hessa Al Shamsi':'admin','Rajesh Menon':'owner','Khalid Al Nuai
 function avatarFor(n,ext){n=String(n||'');if(PERSONA_AV[n])return AVATARS[PERSONA_AV[n]];var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;
 var pool=/^(Hessa|Fatima|Layla|Priya|Sara)\b/.test(n)?[PEOPLE.w_hs,PEOPLE.w_md]:(ext?[AVATARS.external,AVATARS.head,PEOPLE.m_dk]:[PEOPLE.m_md,PEOPLE.m_bd,PEOPLE.m_dk,AVATARS.approver]);return pool[h%pool.length];}
 function catCls(c){return {'Information Technology':'pc-it','Human Resources':'pc-hr','Financial':'pc-fin','Corporate':'pc-cor'}[c]||'pc-it';}
-var NAV={admin:['dashboard','library','assign','reports','admin','assistant'],owner:['dashboard','upload','assign','library','reports','assistant'],approver:['dashboard','approvals','library','assistant'],head:['dashboard','team','myassign','upload','reports','library','assistant'],employee:['dashboard','myassign','library','assistant'],external:[]};
-var PAGES={dashboard:{label:'Dashboard',icon:'grid'},library:{label:'Policy Library',icon:'book'},myassign:{label:'My Assignments',icon:'clip'},upload:{label:'My Policies & Upload',icon:'upload'},approvals:{label:'Approvals',icon:'stamp'},assign:{label:'Audience Assignment',icon:'userPlus'},team:{label:'Team Compliance',icon:'users'},reports:{label:'Reports',icon:'chart'},assistant:{label:'Policy Assistant',icon:'chat'},admin:{label:'Administration',icon:'sliders'}};
-var PSUB={library:'Browse policies by category. Open one to read it, download it or acknowledge it.',myassign:'Policies assigned to you, with status, due dates and estimated reading time.',upload:'Upload a document or video, or write a policy, then submit it for management approval.',approvals:'Review new and updated policy versions before they are published.',assign:'Assign published policies to departments, entities, groups or individual users.',team:'Quarry Operations · acknowledgement status of internal and external team members.',reports:'Acknowledged, read and pending by policy, with exports and scheduled reports.',assistant:'Ask questions and get answers taken only from published policies, with the source shown.',admin:'Users synced from Microsoft Entra ID, email templates and application settings.'};
+var NAV={admin:['dashboard','library','assign','reports','admin','assistant'],owner:['dashboard','upload','assign','library','reports','assistant'],approver:['dashboard','approvals','retakes','library','assistant'],head:['dashboard','team','retakes','myassign','upload','reports','library','assistant'],employee:['dashboard','myassign','library','assistant'],external:[]};
+var PAGES={dashboard:{label:'Dashboard',icon:'grid'},library:{label:'Policy Library',icon:'book'},myassign:{label:'My Assignments',icon:'clip'},upload:{label:'My Policies & Upload',icon:'upload'},approvals:{label:'Approvals',icon:'stamp'},retakes:{label:'Quiz Retakes',title:'Quiz Retake Approvals',icon:'refresh'},assign:{label:'Audience Assignment',icon:'userPlus'},team:{label:'Team Compliance',icon:'users'},reports:{label:'Reports',icon:'chart'},assistant:{label:'Policy Assistant',icon:'chat'},admin:{label:'Administration',icon:'sliders'}};
+var PSUB={library:'Browse policies by category. Open one to read it, download it or acknowledge it.',myassign:'Policies assigned to you, with status, due dates and estimated reading time.',upload:'Upload a document or video, or write a policy, then submit it for management approval.',approvals:'Review new and updated policy versions before they are published.',retakes:'Review requests from employees who used all 5 quiz attempts. Approving unlocks one more attempt; declining closes the request.',assign:'Assign published policies to departments, entities, groups or individual users.',team:'Quarry Operations · acknowledgement status of internal and external team members.',reports:'Acknowledged, read and pending by policy, with exports and scheduled reports.',assistant:'Ask questions and get answers taken only from published policies, with the source shown.',admin:'Users synced from Microsoft Entra ID, email templates and application settings.'};
 var DTITLE={admin:['Compliance Overview','Organisation-wide acknowledgement status across departments, entities and categories.'],owner:['Policy Owner Workspace','Your policies, their approval status and how your audience is progressing.'],approver:['Approvals Overview','Policy versions waiting for management approval.'],head:['Department Overview','Quarry Operations compliance, escalations and upcoming deadlines.'],employee:['My Dashboard','Your assigned policies, due dates and acknowledgement history.']};
 var POLICIES=[
 {id:'COR-012',quiz:{"pass": 100, "questions": [{"q": "Which PPE must you wear in all operational areas?", "opts": ["Safety boots only", "Hard hat, high-visibility vest and safety boots", "Gloves and goggles only", "PPE is needed only near blasting zones"], "ans": 1}, {"q": "Where should you walk on site?", "opts": ["Any route that is shorter", "Alongside the haul roads", "Inside the marked pedestrian walkways", "Wherever your supervisor is"], "ans": 2}, {"q": "A near miss happened but nobody was hurt. What should you do?", "opts": ["Nothing, as nobody was hurt", "Mention it at the next monthly meeting", "Report it to your supervisor straight away", "Post it in the team chat"], "ans": 2}, {"q": "When the emergency siren sounds, where do you go?", "opts": ["Your site’s muster point", "The site office", "Your vehicle", "The nearest exit gate"], "ans": 0}]},title:'Site Safety Induction',cat:'Corporate',owner:'Omar Farouk',dept:'Quarry Operations',ver:'1.0',eff:'01 Dec 2026',review:'01 Dec 2027',status:'Published',change:'Major',langs:'English',type:'video',file:'Site_Safety_Induction_2026.mp4',dur:'4:30',durSec:270,mins:5,ack:72,assigned:2046,purpose:'A short video induction covering the safety rules everyone must follow at Stevin Rock quarry sites.',points:['Wear the required PPE — hard hat, high-visibility vest and safety boots — in all operational areas.','Stay inside marked pedestrian walkways and keep clear of heavy vehicles and blasting zones.','Report every incident, near miss or unsafe condition to your supervisor straight away.','Know your site’s muster point and follow the emergency siren instructions.']},
@@ -2423,8 +2497,8 @@ function parseBody(b){var lines=String(b).split('\n').map(function(l){return l.t
 class Component extends DCLogic {
 constructor(...a){
 super(...a);
-this.state={role:'admin',page:'dashboard',view:null,tab:'content',readPct:0,ackChecked:false,quiz:{'employee|COR-001':{used:2,allowed:5,passed:false,last:50},'employee|HR-002':{used:0,allowed:5,passed:false,last:null}},quizOpen:null,qAns:{},qRes:null,qErr:false,qReq:'',qReqErr:false,
-retakes:[{id:'RT-102',n:'Anil Kumar',key:'team|SR-10734|IT-004',pid:'IT-004',used:5,last:50,on:'05 Dec 2026',reason:'I misread the questions on multi-factor authentication. I have re-read the policy and would like one more attempt.',status:'Pending'},{id:'RT-101',n:'Hamad Al Shehhi',key:'team|SR-10702|IT-004',pid:'IT-004',used:5,last:75,on:'02 Dec 2026',reason:'My connection dropped during the last attempt.',status:'Approved',decidedOn:'03 Dec 2026'}],
+this.state={role:'admin',page:'dashboard',view:null,tab:'content',readPct:0,ackChecked:false,quiz:{'employee|COR-001':{used:2,allowed:5,passed:false,last:50,hist:[25,50]},'employee|HR-002':{used:0,allowed:5,passed:false,last:null}},quizOpen:null,qAns:{},qRes:null,qErr:false,qReq:'',qReqErr:false,
+retakes:[{id:'RT-104',n:'Yousef Al Marzooqi',empId:'SR-10611',dept:'Quarry Operations',site:'Al Ghail Quarry',key:'team|SR-10611|COR-012',pid:'COR-012',used:5,last:75,hist:[50,75,50,75,75],on:'09 Dec 2026',reason:'I keep missing the walkway question. I have watched the induction video again with my supervisor.',status:'Pending'},{id:'RT-102',n:'Anil Kumar',empId:'SR-10734',dept:'Quarry Operations',site:'Kadra Quarry',key:'team|SR-10734|IT-004',pid:'IT-004',used:5,last:50,hist:[25,50,50,75,50],on:'05 Dec 2026',reason:'I misread the questions on multi-factor authentication. I have re-read the policy and would like one more attempt.',status:'Pending'},{id:'RT-101',n:'Hamad Al Shehhi',empId:'SR-10702',dept:'Quarry Operations',site:'Khor Khowair Quarry',key:'team|SR-10702|IT-004',pid:'IT-004',used:5,last:75,hist:[50,50,75,50,75],on:'02 Dec 2026',reason:'My connection dropped during the last attempt.',status:'Approved',decidedOn:'03 Dec 2026',decidedBy:'Omar Farouk',comment:'Approved — connection issue confirmed by IT.'},{id:'RT-099',n:'Anil Kumar',empId:'SR-10734',dept:'Quarry Operations',site:'Kadra Quarry',key:'team|SR-10734|COR-001',pid:'COR-001',used:6,last:50,hist:[50,25,50,50,75,50],on:'26 Nov 2026',reason:'Please allow one more try.',status:'Declined',decidedOn:'28 Nov 2026',decidedBy:'Khalid Al Nuaimi',comment:'Already given an extra attempt. Please attend the compliance briefing with Legal first.'}],rtSel:null,rtFilter:'Pending',rtQ:'',rtNote:'',rtNoteErr:false,
 policies:POLICIES.map(function(p){return Object.assign({},p);}),assign:JSON.parse(JSON.stringify(ASSIGN)),favs:{'IT-001':true,'HR-002':true},
 lib:{q:'',cat:'All',status:'All',sort:'title',fmt:'All formats'},notifOpen:false,toast:'',cert:null,helpful:{},
 f:{dept:'All',entity:'All',cat:'All',status:'All',period:'6M'},ownerQ:'',
@@ -2467,6 +2541,10 @@ if(this.docEl)this.docEl.scrollTop=0;setTimeout(()=>this.measureDoc(),30);
 toggleFav(id){var favs=Object.assign({},this.state.favs);var on=!favs[id];if(on)favs[id]=true;else delete favs[id];this.setState({favs:favs});this.toast(on?'Added to favourites':'Removed from favourites');}
 showCert(id){var s=this.state,R=ROLES[s.role],p=s.policies.find(function(x){return x.id===id;});var a=(s.assign[s.role]||{})[id]||{};
 this.setState({cert:{name:R.name,title:p.title,ver:p.ver,date:a.done||TODAY,cid:'SR-ACK-'+p.id.replace('-','')+'-'+R.init+'26',method:R.auth}});}
+decideRetake(id,ok,note){var s=this.state,R=ROLES[s.role];var t=(s.retakes||[]).find(function(x){return x.id===id;});if(!t||t.status!=='Pending')return;
+var list=s.retakes.map(function(x){return x.id===id?Object.assign({},x,{status:ok?'Approved':'Declined',decidedOn:TODAY,decidedBy:R.name,comment:note||''}):x;});var o={retakes:list,rtNote:'',rtNoteErr:false};
+if(ok){var all=Object.assign({},s.quiz);var cur=all[t.key];if(cur)all[t.key]=Object.assign({},cur,{allowed:cur.allowed+1});o.quiz=all;}
+this.setState(o);this.toast(ok?'Approved: '+t.n+' can take the quiz once more':'Declined: '+t.n+' cannot retake the quiz');}
 doAck(){var s=this.state,id=s.view;if(s.readPct<97||!s.ackChecked)return;var qp0=s.policies.find(function(x){return x.id===id;});if(qp0&&qp0.quiz&&!((s.quiz||{})[s.role+'|'+id]||{}).passed)return;var a=Object.assign({},s.assign[s.role]);a[id]=Object.assign({},a[id],{st:'Completed',prog:100,done:TODAY});var assign=Object.assign({},s.assign);assign[s.role]=a;
 this.setState({assign:assign});var p=s.policies.find(function(x){return x.id===id;});this.toast('Acknowledged: '+p.title+' v'+p.ver);}
 startEdit(id){var p=this.state.policies.find(function(x){return x.id===id;});var parts=p.ver.split('.');var nv=(p.status==='Published')?parts[0]+'.'+(Number(parts[1])+1):p.ver;
@@ -2512,13 +2590,13 @@ var myA=s.assign[r]||{};
 var inView=!!s.view&&r!=='external'&&!!getP(s.view);
 var pg=s.page;
 var v={showSide:r!=='external',showHead:!inView&&r!=='external',policyView:inView,kiosk:r==='external'};
-['dashboard','library','myassign','upload','approvals','assign','team','reports','assistant','admin'].forEach(function(k){v[k]=!inView&&r!=='external'&&pg===k;});
+['dashboard','library','myassign','upload','approvals','retakes','assign','team','reports','assistant','admin'].forEach(function(k){v[k]=!inView&&r!=='external'&&pg===k;});
 v.dash=v.dashboard;v.dAdmin=v.dash&&r==='admin';v.dOwner=v.dash&&r==='owner';v.dApprover=v.dash&&r==='approver';v.dHead=v.dash&&r==='head';v.dEmployee=v.dash&&r==='employee';
 var pendingQ=s.queue.filter(function(q){return q.status==='Pending';}).length;
 var openA=Object.keys(myA).filter(function(k){return myA[k].st!=='Completed';}).length;
-var nav=NAV[r].map(function(id){var d=PAGES[id];var badge='';if(id==='approvals'&&pendingQ)badge=String(pendingQ);if(id==='myassign'&&openA)badge=String(openA);return {label:d.label,icon:I[d.icon],cls:(pg===id&&!inView)?'on':'',go:goPage(id),hasBadge:!!badge,badge:badge};});
+var nav=NAV[r].map(function(id){var d=PAGES[id];var badge='';if(id==='approvals'&&pendingQ)badge=String(pendingQ);if(id==='retakes'){var rtp=(s.retakes||[]).filter(function(x){return x.status==='Pending';}).length;if(rtp)badge=String(rtp);}if(id==='myassign'&&openA)badge=String(openA);return {label:d.label,icon:I[d.icon],cls:(pg===id&&!inView)?'on':'',go:goPage(id),hasBadge:!!badge,badge:badge};});
 var notifs=(NOTIFS[r]||[]).map(function(n){return Object.assign({},n,{icon:I[n.icon]});});
-var pageLabel=(PAGES[pg]||PAGES.dashboard).label;
+var pageLabel=(PAGES[pg]||PAGES.dashboard).title||(PAGES[pg]||PAGES.dashboard).label;
 var pageTitle=pg==='dashboard'?(DTITLE[r]||DTITLE.admin)[0]:pageLabel;
 var pageSub=pg==='dashboard'?(DTITLE[r]||DTITLE.admin)[1]:(PSUB[pg]||'');
 var published=P.filter(function(p){return p.status==='Published';});
@@ -2596,9 +2674,34 @@ vals.teamSetQ=function(e){self.patch('team',{q:e.target.value});};vals.teamSetSt
 vals.teamSort={};vals.teamInd={};['n','pct','over'].forEach(function(k){vals.teamSort[k]=function(){var t=self.state.team;self.patch('team',{sort:k,dir:t.sort===k?-t.dir:(k==='n'?1:-1)});};vals.teamInd[k]=T.sort===k?(T.dir>0?'↑':'↓'):'';});
 vals.headPol=published.filter(function(p){return p.assigned>=846;}).map(function(p){var pct=Math.max(35,p.ack-14);return {title:p.title,pct:pct,bc:bc(pct)};});
 vals.escalations=ESCAL;
-var RTL=s.retakes||[];vals.retakeRows=RTL.map(function(t){var tp=getP(t.pid)||{title:t.pid};var decide=function(ok){var list=self.state.retakes.map(function(x){return x.id===t.id?Object.assign({},x,{status:ok?'Approved':'Declined',decidedOn:TODAY}):x;});var o={retakes:list};
-if(ok){var all=Object.assign({},self.state.quiz);var cur=all[t.key];if(cur)all[t.key]=Object.assign({},cur,{allowed:cur.allowed+1});o.quiz=all;}self.setState(o);self.toast(ok?'Approved: '+t.n+' can take the quiz once more':'Declined: '+t.n+' cannot retake the quiz');};
-return Object.assign({},t,{title:tp.title,av:avatarFor(t.n),pending:t.status==='Pending',done:t.status!=='Pending',chipCls:t.status==='Approved'?'chip chip-g':'chip chip-r',approve:function(){decide(true);},decline:function(){decide(false);}});});
+var RTL=s.retakes||[];vals.retakeRows=RTL.map(function(t){var tp=getP(t.pid)||{title:t.pid};
+return Object.assign({},t,{title:tp.title,av:avatarFor(t.n),pending:t.status==='Pending',done:t.status!=='Pending',chipCls:t.status==='Approved'?'chip chip-g':'chip chip-r',approve:function(){self.decideRetake(t.id,true,'');},decline:function(){self.decideRetake(t.id,false,'');}});});
+vals.goRetakes=function(){self.setState({page:'retakes',view:null,rtFilter:'Pending'});};
+/* Quiz Retake Approvals page */
+var rtF=s.rtFilter||'Pending',rtQ=(s.rtQ||'').trim().toLowerCase();
+var rtVis=RTL.filter(function(t){var tp=getP(t.pid)||{title:''};return (rtF==='All'||(rtF==='Pending'?t.status==='Pending':t.status!=='Pending'))&&(!rtQ||(t.n+' '+(t.empId||'')+' '+tp.title+' '+t.id+' '+t.pid).toLowerCase().indexOf(rtQ)>=0);});
+var rtSelId=(s.rtSel&&rtVis.some(function(t){return t.id===s.rtSel;}))?s.rtSel:(rtVis[0]?rtVis[0].id:null);
+var nP=RTL.filter(function(t){return t.status==='Pending';}).length,nA=RTL.filter(function(t){return t.status==='Approved';}).length,nD=RTL.filter(function(t){return t.status==='Declined';}).length;
+vals.rt={pendingN:nP,approvedN:nA,declinedN:nD,totalN:RTL.length,
+oldest:(RTL.filter(function(t){return t.status==='Pending';}).map(function(t){return t.on;}).slice(-1)[0])||'—',
+fPending:rtF==='Pending'?'on':'',fDecided:rtF==='Decided'?'on':'',fAll:rtF==='All'?'on':'',
+setPending:function(){self.setState({rtFilter:'Pending',rtSel:null});},setDecided:function(){self.setState({rtFilter:'Decided',rtSel:null});},setAll:function(){self.setState({rtFilter:'All',rtSel:null});},
+q:s.rtQ||'',setQ:function(e){self.setState({rtQ:e.target.value});},
+empty:rtVis.length===0,emptyTxt:rtF==='Pending'?'No requests are waiting for a decision.':'No requests match.',
+list:rtVis.map(function(t){var tp=getP(t.pid)||{title:t.pid};return {id:t.id,n:t.n,av:avatarFor(t.n),title:tp.title,on:t.on,last:t.last,cls:t.id===rtSelId?'on':'',status:t.status,chipCls:t.status==='Pending'?'chip chip-a':(t.status==='Approved'?'chip chip-g':'chip chip-r'),pick:function(){self.setState({rtSel:t.id,rtNote:'',rtNoteErr:false});}};})};
+var rs=rtSelId?RTL.find(function(t){return t.id===rtSelId;}):null;
+if(rs){var rp=getP(rs.pid)||{title:rs.pid,quiz:null,owner:''};var pm=rp.quiz?rp.quiz.pass:80;var hist=(rs.hist&&rs.hist.length)?rs.hist:[rs.last];var extra=Math.max(0,rs.used-5);
+vals.rs={has:true,none:false,id:rs.id,n:rs.n,av:avatarFor(rs.n),empId:rs.empId||'—',dept:rs.dept||'—',site:rs.site||'',title:rp.title,pid:rs.pid,owner:rp.owner||'',passMark:pm,qn:rp.quiz?rp.quiz.questions.length:0,
+used:rs.used,last:rs.last,on:rs.on,reason:rs.reason,status:rs.status,chipCls:rs.status==='Pending'?'chip chip-a':(rs.status==='Approved'?'chip chip-g':'chip chip-r'),
+best:Math.max.apply(null,hist),extraTxt:extra?extra+' extra attempt'+(extra>1?'s':'')+' already approved before':'No extra attempts approved before',
+attempts:hist.map(function(sc,i){var okA=sc>=pm;return {n:i+1,sc:sc,w:Math.max(sc,4),cls:okA?'ok':'bad',lbl:okA?'Passed':'Below '+pm+'%'};}),
+isPending:rs.status==='Pending',isDecided:rs.status!=='Pending',decTone:rs.status==='Approved'?'g':'r',decIcon:rs.status==='Approved'?I.checkCircle:I.x,
+decTitle:rs.status+' on '+(rs.decidedOn||'')+' by '+(rs.decidedBy||'the manager'),decNote:rs.comment||(rs.status==='Approved'?'One more quiz attempt was unlocked.':'No further attempts allowed for this policy.'),
+note:s.rtNote||'',noteErr:!!s.rtNoteErr,setNote:function(e){self.setState({rtNote:e.target.value,rtNoteErr:false});},
+approve:function(){self.decideRetake(rs.id,true,(self.state.rtNote||'').trim());},
+decline:function(){var nt=(self.state.rtNote||'').trim();if(!nt){self.setState({rtNoteErr:true});return;}self.decideRetake(rs.id,false,nt);},
+openPolicy:function(){self.openPolicy(rs.pid);}};}
+else{vals.rs={has:false,none:true,attempts:[]};}
 vals.rtPendingN=RTL.filter(function(t){return t.status==='Pending';}).length;vals.rtHasPending=vals.rtPendingN>0;vals.rtNone=RTL.length===0;
 vals.dueSoon=[['Information Security & Password Policy','14','Dec','5 days left',37,81],['Code of Conduct','18','Dec','9 days left',22,88],['Anti-Bribery & Corruption','20','Dec','11 days left',15,92]].map(function(x){var rm=(self.state.reminded||{})[x[0]];return {title:x[0],day:x[1],mon:x[2],left:x[3],pending:x[4],pct:x[5],bc:bc(x[5]),done:!!rm,lbl:rm?'Reminded':'Remind pending',remind:function(){var o=Object.assign({},self.state.reminded);o[x[0]]=true;self.setState({reminded:o});self.toast('Reminder sent to '+x[4]+' pending team members: '+x[0]);}};});vals.digestDone=s.digestDone;vals.digestLbl=s.digestDone?'Followed up':'Mark as followed up';
 vals.dlDigest=function(){self.toast('Downloaded: QuarryOps_Pending_External_07Dec2026.xlsx');};
@@ -2646,7 +2749,7 @@ var closeQ=function(){self.setState({quizOpen:null,qRes:null,qAns:{},qErr:false}
 vals.qm={open:true,title:qmp.title,sub:'Pass mark '+qmp.quiz.pass+'% · attempt '+(res?rec.used:rec.used+1)+' of '+rec.allowed,asking:!res,result:!!res,err:!!s.qErr,answered:nAns+' of '+QQ.length+' answered',close:closeQ,
 qs:QQ.map(function(q,i){return {n:i+1,q:q.q,opts:q.opts.map(function(o,j){return {t:o,l:'ABCD'[j],cls:qa[i]===j?'on':'',on:qa[i]===j?'true':'false',pick:function(){var a2=Object.assign({},self.state.qAns);a2[i]=j;self.setState({qAns:a2,qErr:false});}};}).filter(function(o){return o.t;})};}),
 submit:function(){var a3=self.state.qAns||{};if(Object.keys(a3).length<QQ.length){self.setState({qErr:true});return;}var right=QQ.filter(function(q,i){return a3[i]===q.ans;}).length;var sc=Math.round(right/QQ.length*100);var ok2=sc>=qmp.quiz.pass;
-var all=Object.assign({},self.state.quiz);var cur=all[qmk]||{used:0,allowed:5,passed:false,last:null};all[qmk]=Object.assign({},cur,{used:cur.used+1,passed:ok2,last:sc});self.setState({quiz:all,qRes:{score:sc,passed:ok2,right:right}});},
+var all=Object.assign({},self.state.quiz);var cur=all[qmk]||{used:0,allowed:5,passed:false,last:null};all[qmk]=Object.assign({},cur,{used:cur.used+1,passed:ok2,last:sc,hist:(cur.hist||[]).concat([sc])});self.setState({quiz:all,qRes:{score:sc,passed:ok2,right:right}});},
 retry:function(){self.setState({qRes:null,qAns:{},qErr:false});}};
 if(res){var lft=rec.allowed-rec.used;Object.assign(vals.qm,{score:res.score,resCls:res.passed?'ok':'bad',resTitle:res.passed?'You passed':(lft>0?'Not passed yet':'Not passed'),
 resTxt:res.passed?'You got '+res.right+' of '+QQ.length+' right. You can now confirm and acknowledge the policy.':(lft>0?'You got '+res.right+' of '+QQ.length+' right and need '+qmp.quiz.pass+'%. You have '+lft+(lft===1?' attempt':' attempts')+' left — re-read the policy before trying again.':'You have used all '+rec.allowed+' attempts. You can ask your manager for another attempt from the acknowledgement panel.'),
@@ -2695,7 +2798,7 @@ qNeedReq:hasQ&&!qr.passed&&qleft<=0&&!reqPending&&!reqDeclined,qPending:hasQ&&!q
 qStart:function(){self.setState({quizOpen:pvp.id,qAns:{},qRes:null,qErr:false});},
 qSetReq:function(e){self.setState({qReq:e.target.value,qReqErr:false});},
 qSendReq:function(){var why=self.state.qReq.trim();if(!why){self.setState({qReqErr:true});return;}var list=self.state.retakes||[];
-self.setState({retakes:[{id:'RT-'+(103+list.length),n:R.name,key:qkey,pid:pvp.id,used:qr.used,last:qr.last,on:TODAY,reason:why,status:'Pending'}].concat(list),qReq:'',qReqErr:false});self.toast('Request sent to your manager for another quiz attempt');},
+var meU=USERS.find(function(u){return u.n===R.name;})||{};self.setState({retakes:[{id:'RT-'+(105+list.length),n:R.name,empId:meU.id||'',dept:meU.dept||'',site:meU.ent||'',key:qkey,pid:pvp.id,used:qr.used,last:qr.last,hist:(qr.hist||[]).slice(),on:TODAY,reason:why,status:'Pending'}].concat(list),qReq:'',qReqErr:false});self.toast('Request sent to your manager for another quiz attempt');},
 chkDisabled:!rd||!qpass,btnDisabled:!(rd&&s.ackChecked&&qpass),s2:(rd&&qpass&&s.ackChecked)?'ok':'',lockLbl:!rd?vals.pv.lockLbl:'Pass the quiz to enable acknowledgement.'});}
 
 /* ---------- library ---------- */
