@@ -832,6 +832,80 @@ animation:tank 22s ease-in-out infinite alternate}
 .edtabs+.edtool{border-radius:0}
 #upV:disabled{opacity:.75;cursor:not-allowed}
 .duerow{grid-template-columns:56px minmax(0,1fr)}.duerow>.btn{grid-column:2;justify-self:start}
+
+/* ===== Round 9: video policies, version trail ===== */
+.typebadge{display:inline-flex;align-items:center;gap:5px;min-height:24px;padding:0 9px;border-radius:99px;font-size:11.5px;font-weight:700}
+.typebadge .ic{width:13px;height:13px}
+.tb-doc{background:#EEF1F6;color:#44536A}.tb-video{background:#FDECEF;color:#B4234A}
+.app.dark .tb-doc{background:#1C2738;color:#B6C1D0}.app.dark .tb-video{background:#3A1520;color:#F28AA4}
+.vtrail{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding-left:12px;border-left:2px solid var(--line)}
+.vstep{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink2)}
+.vstep .pav{width:26px;height:26px}
+.vstep span{flex:1;min-width:0}
+.vstep time{font-size:12px;color:var(--muted);white-space:nowrap}
+.vstep.ok time{color:var(--g);font-weight:600}.vstep.bad time{color:var(--dng);font-weight:600}.vstep.wait time{color:var(--a);font-weight:600}
+.vplayer{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0B0F16;margin-top:12px}
+.vscreen{position:relative;aspect-ratio:16/9;max-height:440px;width:100%;display:flex;align-items:center;justify-content:center;color:#fff;
+background:radial-gradient(420px 260px at 80% 10%,rgba(61,139,242,.45),transparent 70%),radial-gradient(380px 260px at 15% 90%,rgba(240,98,128,.32),transparent 70%),linear-gradient(135deg,#0B1220,#0E2A52 60%,#0A4DA2)}
+.vplayer.playing .vscreen{animation:vdrift 8s ease-in-out infinite alternate;background-size:140% 140%}
+@keyframes vdrift{from{background-position:0% 0%}to{background-position:100% 100%}}
+.vtop{position:absolute;left:16px;right:16px;top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:#C9D3E0}
+.vbadge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:4px 10px;border-radius:99px;font-weight:700;color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.vbadge .ic{width:14px;height:14px}
+.vfile{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vplay{width:76px;height:76px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .2s ease,background .2s ease,opacity .3s ease}
+.vplay:hover{transform:scale(1.06);background:rgba(255,255,255,.26)}
+.vplay .ic{width:30px;height:30px;fill:#fff}
+.vplayer.playing .vplay{opacity:0}.vplayer.playing .vscreen:hover .vplay{opacity:1}
+.vcap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);max-width:84%;text-align:center;background:rgba(11,15,22,.72);padding:8px 14px;border-radius:10px;font-size:14px;line-height:1.4}
+.vctrl{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#101722;color:#E6EBF2}
+.vctrl .iconbtn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff}
+.vctrl .iconbtn .ic{fill:#fff}
+.vtime{font-size:12.5px;font-variant-numeric:tabular-nums;color:#C9D3E0;min-width:34px}
+.vseek{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.vseek i{display:block;height:100%;background:linear-gradient(90deg,#3D8BF2,#6FB1FF);border-radius:99px;transition:width .9s linear}
+.vpoints{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;line-height:1.5}
+
+/* ===== Round 10: policy quiz ===== */
+.pctop .code{white-space:nowrap}
+.tb-quiz{background:#EEE9FF;color:#5B3FC4}.app.dark .tb-quiz{background:#241B47;color:#B9A8FF}
+.quizbuild{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--tile)}
+.qbhead{display:flex;align-items:center;gap:12px}
+.qbhead .swl{min-height:0;font-weight:600}
+.qbhead .swl input:checked{background:var(--red)}
+.qbicon{width:40px;height:40px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#0A4DA2,#3D8BF2)}
+.qbmeta{margin:14px 0 10px;align-items:center;gap:12px}.qbmeta .lbl{margin:0}
+.qbq{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--surface,#fff);margin-bottom:10px}
+.qbn{width:34px;flex:none;color:var(--red)}
+.qbopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.qbopt{display:flex;align-items:center;gap:8px}
+.qbmark{width:34px;height:34px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--surface,#fff);font-weight:700;color:var(--muted)}
+.qbopt.on .qbmark{background:var(--g);border-color:var(--g);color:#fff}
+.qbopt.on .inp{border-color:var(--g)}
+@media (max-width:720px){.qbopts{grid-template-columns:1fr}}
+.qstart{margin-top:8px}
+.qreq{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--tile);display:flex;flex-direction:column;gap:8px}
+.qreq p{margin:0}.qreq.wait{border-color:var(--a);background:var(--aS)}.qreq.bad{border-color:var(--dng);background:var(--dngS)}
+.qreq .btn{align-self:flex-start}
+.quizbox{width:min(720px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--surface,#fff);border-radius:22px;padding:22px;box-shadow:0 30px 70px rgba(14,17,22,.35);animation:zoomIn .3s cubic-bezier(.2,.8,.2,1) backwards}
+.qq{padding:14px 0;border-top:1px solid var(--line)}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+@media (max-width:620px){.qopts{grid-template-columns:1fr}}
+.qopt{display:flex;align-items:center;gap:10px;text-align:left;min-height:48px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface,#fff);color:var(--ink);font-weight:500}
+.qopt:hover{border-color:var(--blue3)}
+.qopt.on{border-color:var(--red);background:var(--redS);color:var(--red);font-weight:600}
+.app.dark .qopt.on{color:#8EC1FF}
+.qletter{width:28px;height:28px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--tile);border:1px solid var(--line);font-weight:700;font-size:12.5px}
+.qopt.on .qletter{background:var(--red);border-color:var(--red);color:#fff}
+.qres{text-align:center;padding:22px 10px;border-radius:16px;margin:10px 0}
+.qres.ok{background:var(--gS);color:var(--g)}.qres.bad{background:var(--dngS);color:var(--dng)}
+.qres p{color:var(--ink2);max-width:460px;margin:8px auto 0}
+.qscore{font-size:44px;font-weight:800;line-height:1.1}
+.qprev{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.qprev .cs{display:block}
+.rtrow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center}
+.rtwhy{margin:6px 0 0;font-size:13.5px;color:var(--ink2);font-style:italic}
+@media (max-width:760px){.rtrow{grid-template-columns:40px minmax(0,1fr)}.rtrow>:last-child{grid-column:2}}
 </style>
 
 </head>
@@ -852,7 +926,6 @@ animation:tank 22s ease-in-out infinite alternate}
         <option value="approver">Approver (Management)</option>
         <option value="head">Department Head</option>
         <option value="employee">Employee (Internal)</option>
-        <option value="external">External Employee</option>
       </select>
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
     </div>
@@ -873,12 +946,7 @@ animation:tank 22s ease-in-out infinite alternate}
     <div class="pmrows">
       <div class="pmrow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.shield}}"></path></svg><div class="sp"><small>Portal role</small><b>{{persona.label}}</b></div></div>
       <div class="pmrow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{authIcon}}"></path></svg><div class="sp"><small>{{authLbl}}</small><b>{{persona.auth}}</b></div><span class="{{authChipCls}}">{{authChip}}</span></div>
-      <sc-if value="{{showPrefLang}}">
-        <div class="pmrow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.globe}}"></path></svg><div class="sp"><label for="pLang"><small>Preferred language</small></label><select id="pLang" class="inp" value="{{prefLangVal}}" onChange="{{setPrefLang}}"><option value="en">English</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ur">اردو</option></select></div></div>
-        <p class="pmnote">Selected automatically every time you sign in.</p>
-      </sc-if>
       <sc-if value="{{kioskSignedIn}}">
-        <div class="pmrow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.globe}}"></path></svg><div class="sp"><small>Preferred language</small><b>{{kLangName}}</b></div></div>
         <button class="btn btn-s" onClick="{{kLogout}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.logout}}"></path></svg>Sign out</button>
       </sc-if>
     </div>
@@ -1155,6 +1223,18 @@ animation:tank 22s ease-in-out infinite alternate}
       <p class="cs" style="margin-top: 12px">Reminders go by email to internal staff; external staff see them when they sign in with their Employee ID.</p>
     </section>
   </div>
+  <section class="card">
+    <div class="ch"><div><h2 class="ct">Quiz retake requests</h2><p class="cs">Team members who used all 5 quiz attempts and are asking for one more</p></div><sc-if value="{{rtHasPending}}"><span class="chip chip-a">{{rtPendingN}} waiting</span></sc-if></div>
+    <div class="list">
+      <sc-for list="{{retakeRows}}" as="t" hint-placeholder-count="2">
+        <div class="li rtrow"><img class="pav" src="{{t.av}}" alt=""><div class="sp"><div class="lit">{{t.n}} · {{t.title}}</div><div class="lis">Failed {{t.used}} of {{t.used}} attempts · last score {{t.last}}% · requested {{t.on}}</div><p class="rtwhy">“{{t.reason}}”</p></div>
+          <sc-if value="{{t.pending}}"><div class="row"><button class="btn btn-s btn-sm" onClick="{{t.decline}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.x}}"></path></svg>Decline</button><button class="btn btn-p btn-sm" onClick="{{t.approve}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.checkCircle}}"></path></svg>Approve attempt</button></div></sc-if>
+          <sc-if value="{{t.done}}"><span class="{{t.chipCls}}">{{t.status}} · {{t.decidedOn}}</span></sc-if>
+        </div>
+      </sc-for>
+    </div>
+    <sc-if value="{{rtNone}}"><div class="empty">No retake requests.</div></sc-if>
+  </section>
   <div class="g2">
     <section class="card">
       <div class="ch"><div><h2 class="ct">Department completion by policy</h2><p class="cs">Quarry Operations · 454 members</p></div></div>
@@ -1185,7 +1265,7 @@ animation:tank 22s ease-in-out infinite alternate}
         <sc-for list="{{emp.open}}" as="a" hint-placeholder-count="4">
           <div class="li uprow">
             <div class="nicon t-n"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.file}}"></path></svg></div>
-            <div class="sp" style="min-width: 0"><div class="lit">{{a.title}}</div><div class="lis">Due {{a.due}} · {{a.mins}} min read · v{{a.ver}}</div><div class="bar" style="margin-top: 6px; max-width: 260px"><i class="ba" style="width: {{a.prog}}%"></i></div></div>
+            <div class="sp" style="min-width: 0"><div class="lit">{{a.title}}</div><div class="lis">Due {{a.due}} · {{a.lenTxt}} · v{{a.ver}}</div><div class="bar" style="margin-top: 6px; max-width: 260px"><i class="ba" style="width: {{a.prog}}%"></i></div></div>
             <span class="{{a.chipCls}}">{{a.st}}</span>
             <button class="btn btn-p btn-sm" onClick="{{a.open}}">Open</button>
           </div>
@@ -1234,13 +1314,14 @@ animation:tank 22s ease-in-out infinite alternate}
       <div class="fact"><span>Effective date</span><b>{{pv.eff}}</b></div>
       <div class="fact"><span>Next review</span><b>{{pv.review}}</b></div>
       <div class="fact"><span>Languages</span><b>{{pv.langs}}</b></div>
-      <div class="fact"><span>Reading time</span><b>{{pv.mins}} min</b></div>
+      <div class="fact"><span>Format</span><b>{{pv.typeLbl}}</b></div>
+      <div class="fact"><span>{{pv.lenLbl}}</span><b>{{pv.lenVal}}</b></div>
     </div>
     <div class="pvact">
       <button class="btn btn-s btn-sm {{pv.favCls}}" onClick="{{pv.toggleFav}}" aria-pressed="{{pv.isFav}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.star}}"></path></svg>{{pv.favLbl}}</button>
       <button class="btn btn-s btn-sm" onClick="{{pv.share}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.share}}"></path></svg>Share</button>
-      <button class="btn btn-s btn-sm" onClick="{{pv.print}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.print}}"></path></svg>Print</button>
-      <button class="btn btn-s btn-sm" onClick="{{pv.pdf}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.download}}"></path></svg>Download PDF</button>
+      <sc-if value="{{pv.isDoc}}"><button class="btn btn-s btn-sm" onClick="{{pv.print}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.print}}"></path></svg>Print</button></sc-if>
+      <button class="btn btn-s btn-sm" onClick="{{pv.pdf}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.download}}"></path></svg>{{pv.dlLbl}}</button>
       
     </div>
   </section>
@@ -1250,6 +1331,7 @@ animation:tank 22s ease-in-out infinite alternate}
         <sc-for list="{{pv.tabs}}" as="t" hint-placeholder-count="4"><button class="tab {{t.cls}}" role="tab" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
       </div>
       <sc-if value="{{pv.tContent}}">
+        <sc-if value="{{pv.isDoc}}">
         <div class="readrow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.eye}}"></path></svg><span>Read progress</span><div class="bar" style="flex: 1"><i class="bg" style="width: {{readPct}}%"></i></div><b>{{readPct}}%</b><button class="link" onClick="{{jumpEnd}}">Jump to end</button></div>
         <div class="doc" ref="{{setDocRef}}" onScroll="{{onDocScroll}}">
           <h3>1. Purpose</h3><p>{{pv.purpose}}</p>
@@ -1261,6 +1343,19 @@ animation:tank 22s ease-in-out infinite alternate}
           <h3>6. Document control</h3><p>Version {{pv.ver}} · {{pv.change}} change · Effective {{pv.eff}} · Approved through the management approval workflow.</p>
           <div class="docend">End of document</div>
         </div>
+        </sc-if>
+        <sc-if value="{{pv.isVideo}}">
+          <div class="readrow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.eye}}"></path></svg><span>Watch progress</span><div class="bar" style="flex: 1"><i class="bg" style="width: {{readPct}}%"></i></div><b>{{readPct}}%</b><button class="link" onClick="{{vJump}}">Jump to end</button></div>
+          <div class="vplayer {{vCls}}">
+            <div class="vscreen">
+              <div class="vtop"><span class="vbadge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 10l5-3v10l-5-3zM3 6h12v12H3z"></path></svg>Policy video</span><span class="vfile">{{pv.file}}</span></div>
+              <button class="vplay" aria-label="{{vPlayLbl}}" onClick="{{vToggle}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{vPlayIcon}}"></path></svg></button>
+              <div class="vcap">{{vCaption}}</div>
+            </div>
+            <div class="vctrl"><button class="iconbtn" aria-label="{{vPlayLbl}}" onClick="{{vToggle}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{vPlayIcon}}"></path></svg></button><span class="vtime">{{vTime}}</span><div class="vseek"><i style="width: {{vPct}}%"></i></div><span class="vtime">{{pv.dur}}</span></div>
+          </div>
+          <div class="fl" style="margin-top: 16px"><span class="lbl">Key points covered in this video</span><ol class="vpoints"><sc-for list="{{pv.points}}" as="p" hint-placeholder-count="4"><li>{{p.t}}</li></sc-for></ol></div>
+        </sc-if>
       </sc-if>
       <sc-if value="{{pv.tOverview}}">
         <p>{{pv.purpose}}</p>
@@ -1268,6 +1363,7 @@ animation:tank 22s ease-in-out infinite alternate}
           <div class="fact"><span>Category</span><b>{{pv.cat}}</b></div>
           <div class="fact"><span>Owning department</span><b>{{pv.dept}}</b></div>
           <div class="fact"><span>Change type</span><b>{{pv.change}}</b></div>
+          <div class="fact"><span>Quiz</span><b>{{pv.quizFact}}</b></div>
           <div class="fact"><span>Assigned users</span><b>{{pv.assignedTxt}}</b></div>
         </div>
         <div class="card" style="box-shadow: none; margin-top: 18px; background: #F7F9FC">
@@ -1278,17 +1374,10 @@ animation:tank 22s ease-in-out infinite alternate}
           <sc-if value="{{pv.helpGiven}}"><p class="cs">Thanks — your feedback goes to the policy owner.</p></sc-if>
         </div>
       </sc-if>
-      <sc-if value="{{pv.tRelated}}">
-        <div class="list">
-          <sc-for list="{{pv.related}}" as="d" hint-placeholder-count="3">
-            <div class="li" style="align-items: center"><div class="nicon t-b"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.file}}"></path></svg></div><div class="sp"><div class="lit">{{d.n}}</div><div class="lis">{{d.t}} · {{d.s}}</div></div><button class="btn btn-s btn-sm" onClick="{{d.open}}">Open</button></div>
-          </sc-for>
-        </div>
-      </sc-if>
       <sc-if value="{{pv.tVersions}}">
         <div class="list">
           <sc-for list="{{pv.versions}}" as="x" hint-placeholder-count="3">
-            <div class="li"><div class="nicon {{x.tone}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.history}}"></path></svg></div><div class="sp"><div class="lit">Version {{x.ver}} <span class="chip chip-n">{{x.change}}</span></div><div class="lis">{{x.date}} · {{x.note}}</div></div><button class="btn btn-s btn-sm" onClick="{{x.dl}}">PDF</button></div>
+            <div class="li"><div class="nicon {{x.tone}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.history}}"></path></svg></div><div class="sp"><div class="lit">Version {{x.ver}} <span class="chip chip-n">{{x.change}}</span></div><div class="lis">{{x.date}} · {{x.note}}</div><div class="vtrail"><sc-for list="{{x.trail}}" as="e" hint-placeholder-count="2"><div class="vstep {{e.cls}}"><img class="pav" src="{{e.av}}" alt=""><span><b>{{e.who}}</b> {{e.what}}</span><time>{{e.when}}</time></div></sc-for></div></div><button class="btn btn-s btn-sm" onClick="{{x.dl}}">{{x.dlLbl}}</button></div>
           </sc-for>
         </div>
         <p class="cs">Only major changes ask users to acknowledge again. Earlier versions stay available for reference.</p>
@@ -1321,11 +1410,19 @@ animation:tank 22s ease-in-out infinite alternate}
         <sc-if value="{{pv.canAck}}">
           <div class="ch"><div><h2 class="ct">Acknowledge this policy</h2><p class="cs">Due {{pv.myDue}}</p></div><span class="{{pv.myChip}}">{{pv.mySt}}</span></div>
           <div class="ackbox">
-            <div class="ackstep"><span class="ackn {{pv.s1}}">1</span><div><b>Read to the end</b><div class="lis">{{readPct}}% read</div></div></div>
-            <div class="ackstep"><span class="ackn {{pv.s2}}">2</span><div style="flex: 1"><b>Confirm</b>
-              <label class="chk"><input type="checkbox" checked="{{ackChecked}}" disabled="{{pv.chkDisabled}}" onChange="{{toggleAckChk}}">I have read and understood this policy and agree to follow it.</label></div></div>
+            <div class="ackstep"><span class="ackn {{pv.s1}}">1</span><div><b>{{pv.stepLbl}}</b><div class="lis">{{readPct}}% {{pv.progLbl}}</div></div></div>
+            <sc-if value="{{pv.hasQuiz}}">
+              <div class="ackstep"><span class="ackn {{pv.sQ}}">2</span><div style="flex: 1"><b>Pass the quiz</b><div class="lis">{{pv.qStatus}}</div>
+                <sc-if value="{{pv.qShowStart}}"><button class="btn btn-s btn-sm qstart" onClick="{{pv.qStart}}" disabled="{{pv.qStartOff}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>{{pv.qStartLbl}}</button></sc-if>
+                <sc-if value="{{pv.qNeedReq}}"><div class="qreq"><b>All 5 attempts used</b><p class="cs">Ask your manager for another attempt. Say briefly why.</p><textarea class="inp" rows="2" aria-label="Reason for another attempt" value="{{qReq}}" onChange="{{pv.qSetReq}}" placeholder="e.g. I have re-read the policy and am ready to try again"></textarea><sc-if value="{{qReqErr}}"><p class="err">Add a short reason for your manager.</p></sc-if><button class="btn btn-p btn-sm" onClick="{{pv.qSendReq}}">Request another attempt</button></div></sc-if>
+                <sc-if value="{{pv.qPending}}"><div class="qreq wait"><b>Waiting for your manager</b><p class="cs">Request sent on {{pv.qReqOn}}. You can retake the quiz once your manager approves.</p></div></sc-if>
+                <sc-if value="{{pv.qDeclined}}"><div class="qreq bad"><b>Another attempt was declined</b><p class="cs">Your manager declined on {{pv.qReqOn}}. Please speak to your manager about this policy.</p></div></sc-if>
+              </div></div>
+            </sc-if>
+            <div class="ackstep"><span class="ackn {{pv.s2}}">{{pv.confirmN}}</span><div style="flex: 1"><b>Confirm</b>
+              <label class="chk"><input type="checkbox" checked="{{ackChecked}}" disabled="{{pv.chkDisabled}}" onChange="{{toggleAckChk}}">{{pv.ackLbl}}</label></div></div>
             <button class="btn btn-p" onClick="{{doAck}}" disabled="{{pv.btnDisabled}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.checkCircle}}"></path></svg>Acknowledge policy</button>
-            <sc-if value="{{pv.chkDisabled}}"><p class="cs">Scroll through the policy content to enable acknowledgement.</p></sc-if>
+            <sc-if value="{{pv.chkDisabled}}"><p class="cs">{{pv.lockLbl}}</p></sc-if>
           </div>
         </sc-if>
         <sc-if value="{{pv.isAcked}}">
@@ -1354,6 +1451,7 @@ animation:tank 22s ease-in-out infinite alternate}
     <div class="toolbar">
       <div class="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.search}}"></path></svg><input class="inp" aria-label="Search policies" placeholder="Search by title, code or owner" value="{{lib.q}}" onChange="{{setLibQ}}"></div>
       <sc-if value="{{isMgr}}"><select class="inp" style="width: 190px" aria-label="Status" value="{{lib.status}}" onChange="{{setLibStatus}}"><option>All</option><option>Published</option><option>Pending Approval</option><option>Draft</option><option>Returned</option></select></sc-if>
+      <select class="inp" style="width: 170px" aria-label="Format" value="{{lib.fmt}}" onChange="{{setLibFmt}}"><option>All formats</option><option>Documents</option><option>Videos</option></select>
       <select class="inp" style="width: 200px" aria-label="Sort" value="{{lib.sort}}" onChange="{{setLibSort}}"><option value="title">Sort: Title A–Z</option><option value="ack">Sort: Completion (low first)</option><option value="mins">Sort: Reading time</option></select>
     </div>
     <div class="seg" style="margin-top: 14px">
@@ -1364,11 +1462,11 @@ animation:tank 22s ease-in-out infinite alternate}
   <div class="g3">
     <sc-for list="{{libItems}}" as="p" hint-placeholder-count="6">
       <article class="pcard">
-        <div class="pctop"><span class="code">{{p.id}}</span><span class="catpill">{{p.cat}}</span><span class="sp"></span><button class="star {{p.favCls}}" aria-label="Toggle favourite" onClick="{{p.toggleFav}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.star}}"></path></svg></button></div>
+        <div class="pctop"><span class="code">{{p.id}}</span><span class="catpill">{{p.cat}}</span><span class="typebadge {{p.typeCls}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{p.typeIcon}}"></path></svg>{{p.typeLbl}}</span><span class="sp"></span><button class="star {{p.favCls}}" aria-label="Toggle favourite" onClick="{{p.toggleFav}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.star}}"></path></svg></button></div>
         <button class="pctitle" onClick="{{p.open}}">{{p.title}}</button>
-        <div class="pcmeta">v{{p.ver}} · {{p.mins}} min read · Owner: {{p.owner}}</div>
+        <div class="pcmeta">v{{p.ver}} · {{p.lenTxt}} · Owner: {{p.owner}}</div>
         <sc-if value="{{p.showBar}}"><div class="bar"><i class="{{p.bc}}" style="width: {{p.ack}}%"></i></div></sc-if>
-        <div class="pcfoot"><span class="{{p.chipCls}}">{{p.stLbl}}</span><span>{{p.foot}}</span></div>
+        <div class="pcfoot"><span class="row" style="gap: 6px"><span class="{{p.chipCls}}">{{p.stLbl}}</span><sc-if value="{{p.hasQuiz}}"><span class="chip tb-quiz">Quiz</span></sc-if></span><span>{{p.foot}}</span></div>
       </article>
     </sc-for>
   </div>
@@ -1385,7 +1483,7 @@ animation:tank 22s ease-in-out infinite alternate}
       <sc-for list="{{maItems}}" as="a" hint-placeholder-count="4">
         <div class="li marow">
           <div class="nicon {{a.tone}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.file}}"></path></svg></div>
-          <div class="sp" style="min-width: 0"><div class="lit">{{a.title}}</div><div class="lis">{{a.cat}} · v{{a.ver}} · {{a.mins}} min read</div></div>
+          <div class="sp" style="min-width: 0"><div class="lit">{{a.title}}</div><div class="lis">{{a.cat}} · v{{a.ver}} · {{a.lenTxt}}</div></div>
           <div class="madue"><div class="lis">{{a.dueLbl}}</div><div class="bar" style="margin-top: 6px"><i class="{{a.bc}}" style="width: {{a.prog}}%"></i></div></div>
           <span class="{{a.chipCls}}">{{a.st}}</span>
           <button class="btn {{a.btnCls}} btn-sm" onClick="{{a.open}}">{{a.btnLbl}}</button>
@@ -1400,25 +1498,24 @@ animation:tank 22s ease-in-out infinite alternate}
 <sc-if value="{{v.upload}}" hint-placeholder-val="{{ false }}">
   <div class="g21">
     <section class="card">
-      <div class="ch"><div><h2 class="ct">{{upHead}}</h2><p class="cs">Upload a document or write the policy, review it in the editor, then submit it for approval.</p></div>
-        <div class="seg"><button class="{{upM.upload}}" onClick="{{setMethodUpload}}">Upload document</button><button class="{{upM.write}}" onClick="{{setMethodWrite}}">Write policy</button></div>
+      <div class="ch"><div><h2 class="ct">{{upHead}}</h2><p class="cs">Upload a document or a video, or write the policy, then submit it for approval.</p></div>
+        <div class="seg"><button class="{{upM.upload}}" onClick="{{setMethodUpload}}">Upload document</button><button class="{{upM.video}}" onClick="{{setMethodVideo}}">Upload video</button><button class="{{upM.write}}" onClick="{{setMethodWrite}}">Write policy</button></div>
       </div>
       <sc-if value="{{upShowDrop}}">
         <div class="drop">
-          <svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.upload}}"></path></svg>
-          <b>Drop a Word or PDF file here</b><span class="cs">Up to 20 MB. The content opens in the editor so you can check it before submitting.</span>
+          <svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="{{upDrop.icon}}"></path></svg>
+          <b>{{upDrop.title}}</b><span class="cs">{{upDrop.sub}}</span>
           <button class="btn btn-d btn-sm" onClick="{{chooseFile}}">Choose file</button>
         </div>
       </sc-if>
       <sc-if value="{{upHasFile}}">
-        <div class="filerow"><svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.file}}"></path></svg><div class="sp"><b>{{up.file}}</b><div class="cs">Processed · content loaded into the editor below</div></div><span class="chip chip-g">Ready to review</span><button class="btn btn-s btn-sm" onClick="{{clearFile}}">Replace</button></div>
+        <div class="filerow"><svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="{{upDrop.icon}}"></path></svg><div class="sp"><b>{{up.file}}</b><div class="cs">{{upDrop.done}}</div></div><span class="chip chip-g">Ready to review</span><button class="btn btn-s btn-sm" onClick="{{clearFile}}">Replace</button></div>
       </sc-if>
       <div class="formgrid" style="margin-top: 18px">
         <div class="fl" style="grid-column: 1 / -1"><label for="upT">Policy title</label><input id="upT" class="inp" value="{{up.title}}" onChange="{{upSet.title}}" placeholder="e.g. Social Media Policy"></div>
         <div class="fl"><label for="upC">Category</label><select id="upC" class="inp" value="{{up.cat}}" onChange="{{upSet.cat}}"><option>Information Technology</option><option>Human Resources</option><option>Financial</option><option>Corporate</option></select></div>
         <div class="fl"><label for="upV">Version</label><input id="upV" class="inp" value="{{up.ver}}" disabled="true" title="Set automatically"><span class="cs">Set automatically</span></div>
         <div class="fl"><label for="upE">Effective date</label><input id="upE" type="date" class="inp" value="{{up.eff}}" onChange="{{upSet.eff}}"></div>
-        <div class="fl" style="grid-column: 1 / -1"><span class="lbl">Languages <span class="cs">· select all that apply</span></span><div class="langpick" role="group" aria-label="Languages"><sc-for list="{{upLangs}}" as="l" hint-placeholder-count="10"><button class="langchip {{l.cls}}" aria-pressed="{{l.on}}" disabled="{{l.locked}}" onClick="{{l.toggle}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{l.icon}}"></path></svg>{{l.name}}<sc-if value="{{l.locked}}"><small>default</small></sc-if></button></sc-for></div></div>
       </div>
       <div class="fl" style="margin-top: 16px"><span class="lbl">Change type</span>
         <div class="row">
@@ -1426,14 +1523,28 @@ animation:tank 22s ease-in-out infinite alternate}
           <button class="optcard {{upChg.minor}}" onClick="{{setMinor}}" aria-pressed="{{upChg.isMinor}}"><b>Minor change</b><span>Wording or formatting only — no re-acknowledgement</span></button>
         </div>
       </div>
-      <div class="fl" style="margin-top: 16px"><label for="upB">Policy content (editor)</label>
-        <div class="edtabs" role="tablist" aria-label="Content language"><sc-for list="{{edTabs}}" as="t" hint-placeholder-count="2"><button class="edtab {{t.cls}}" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}">{{t.name}}<span class="edst {{t.stCls}}">{{t.st}}</span></button></sc-for></div>
+      <div class="fl" style="margin-top: 16px"><label for="upB">{{upEdLbl}}</label>
         <div class="edtool">
           <button class="btn btn-s btn-sm" onClick="{{edHeading}}">+ Section heading</button>
           <button class="btn btn-s btn-sm" onClick="{{edPoint}}">+ Numbered statement</button>
-          <span class="sp"></span><span class="cs" style="align-self: center">{{upWords}} words · ~{{upMins}} min read</span>
+          <span class="sp"></span><span class="cs" style="align-self: center">{{upLenTxt}}</span>
         </div>
         <textarea id="upB" class="inp" rows="12" dir="{{edDir}}" value="{{edBody}}" onChange="{{setEdBody}}" placeholder="{{edPh}}"></textarea>
+      </div>
+      <div class="quizbuild">
+        <div class="qbhead"><span class="qbicon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span><div class="sp"><b>Quiz at the end of this policy</b><p class="cs">Employees must pass it before they can acknowledge. They get 5 attempts; after that, their manager decides whether they get another try.</p></div>
+          <label class="swl"><input type="checkbox" checked="{{up.quizOn}}" onChange="{{qbToggle}}" aria-label="Add a quiz to this policy">{{qbOnLbl}}</label></div>
+        <sc-if value="{{up.quizOn}}">
+          <div class="row qbmeta"><label for="qbPass" class="lbl">Pass mark</label><select id="qbPass" class="inp" style="width: 120px" value="{{qbPass}}" onChange="{{qbSetPass}}"><option value="60">60%</option><option value="70">70%</option><option value="80">80%</option><option value="90">90%</option><option value="100">100%</option></select><span class="cs">{{qbCount}}</span></div>
+          <sc-for list="{{qbQs}}" as="q" hint-placeholder-count="1">
+            <div class="qbq">
+              <div class="row"><b class="qbn">Q{{q.n}}</b><input class="inp sp" placeholder="Type the question" value="{{q.q}}" onChange="{{q.setQ}}" aria-label="{{q.aria}}"><button class="iconbtn" aria-label="{{q.rmAria}}" onClick="{{q.remove}}" disabled="{{q.only}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.x}}"></path></svg></button></div>
+              <div class="qbopts"><sc-for list="{{q.opts}}" as="o" hint-placeholder-count="4"><div class="qbopt {{o.cls}}"><button class="qbmark" aria-label="{{o.markAria}}" aria-pressed="{{o.on}}" onClick="{{o.mark}}">{{o.l}}</button><input class="inp" placeholder="{{o.ph}}" value="{{o.v}}" onChange="{{o.set}}" aria-label="{{o.aria}}"></div></sc-for></div>
+              <p class="cs" style="margin: 8px 0 0">Click a letter to mark the correct answer.</p>
+            </div>
+          </sc-for>
+          <button class="btn btn-s btn-sm" onClick="{{qbAdd}}">+ Add question</button>
+        </sc-if>
       </div>
       <sc-if value="{{upHasErr}}"><p class="err">{{up.err}}</p></sc-if>
       <div class="wfoot"><button class="btn btn-s" onClick="{{resetUp}}">Clear</button><div class="row"><button class="btn btn-s" onClick="{{saveDraft}}">Save draft</button><button class="btn btn-p" onClick="{{submitUp}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.send}}"></path></svg>Submit for approval</button></div></div>
@@ -1479,9 +1590,10 @@ animation:tank 22s ease-in-out infinite alternate}
       <sc-if value="{{qs.has}}">
         <div class="row"><span class="code">{{qs.id}} · {{qs.pid}}</span><span class="{{qs.chipCls}}">{{qs.statusLbl}}</span><span class="{{qs.changeCls}}">{{qs.change}} change</span></div>
         <h2 class="pvtitle" style="font-size: 28px">{{qs.title}} — v{{qs.ver}}</h2>
-        <p class="cs">Submitted by {{qs.by}} on {{qs.on}} · Owner department: {{qs.dept}}</p>
+        <p class="cs">Submitted by {{qs.by}} on {{qs.on}} · Owner department: {{qs.dept}} · {{qs.fmt}}</p>
         <div class="steps" style="margin: 16px 0"><sc-for list="{{qs.steps}}" as="x" hint-placeholder-count="4"><span class="st {{x.c}}">{{x.l}}</span></sc-for></div>
         <div class="fl"><span class="lbl">Change summary</span><p style="margin: 0">{{qs.summary}}</p></div>
+        <sc-if value="{{qs.hasQuiz}}"><div class="fl" style="margin-top: 16px"><span class="lbl">Quiz · {{qs.quizInfo}}</span><ol class="qprev"><sc-for list="{{qs.quizQs}}" as="x" hint-placeholder-count="2"><li>{{x.q}}<span class="cs">Correct answer: {{x.a}}</span></li></sc-for></ol></div></sc-if>
         <div class="fl" style="margin-top: 16px"><span class="lbl">What changed</span>
           <div class="diff">
             <sc-for list="{{qs.removed}}" as="d" hint-placeholder-count="1"><div class="dl rem"><b>−</b><span>{{d.t}}</span></div></sc-for>
@@ -1716,23 +1828,7 @@ animation:tank 22s ease-in-out infinite alternate}
         <div class="seg"><sc-for list="{{uTypes}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.l}}</button></sc-for></div>
         <span class="cs">Last sync: {{lastSync}}</span>
         <button class="btn btn-d" onClick="{{syncNow}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.refresh}}"></path></svg>Sync from Entra ID</button>
-        <button class="btn btn-p" onClick="{{extToggle}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.userPlus}}"></path></svg>Add external employee</button>
       </div>
-      <sc-if value="{{ext.open}}">
-        <div class="extform">
-          <div class="ch" style="margin-bottom: 12px"><div><h3 class="ct" style="font-size: 15px">Add external employee</h3><p class="cs">For contract staff without email, when the Oracle Fusion feed is not available. They sign in with this Employee ID and a password.</p></div></div>
-          <div class="formgrid">
-            <div class="fl"><label for="xId">Employee ID</label><input id="xId" class="inp" inputmode="numeric" placeholder="e.g. 41250" value="{{ext.id}}" onChange="{{extSet.id}}" onKeyDown="{{key_addExt}}"></div>
-            <div class="fl"><label for="xN">Full name</label><input id="xN" class="inp" placeholder="As on the ID card" value="{{ext.n}}" onChange="{{extSet.n}}" onKeyDown="{{key_addExt}}"></div>
-            <div class="fl"><label for="xD">Department</label><select id="xD" class="inp" value="{{ext.dept}}" onChange="{{extSet.dept}}"><sc-for list="{{deptOpts}}" as="o"><option>{{o}}</option></sc-for></select></div>
-            <div class="fl"><label for="xE">Site</label><select id="xE" class="inp" value="{{ext.ent}}" onChange="{{extSet.ent}}"><sc-for list="{{entOpts}}" as="o"><option>{{o}}</option></sc-for></select></div>
-            <div class="fl"><label for="xM">Manager (optional)</label><input id="xM" class="inp" placeholder="e.g. Omar Farouk" value="{{ext.mgr}}" onChange="{{extSet.mgr}}" onKeyDown="{{key_addExt}}"></div>
-          </div>
-          <p class="cs" style="margin-top: 10px">A temporary password is created and handed over by the site supervisor.</p>
-          <sc-if value="{{extHasErr}}"><p class="err" role="alert">{{ext.err}}</p></sc-if>
-          <div class="row" style="justify-content: flex-end; margin-top: 10px"><button class="btn btn-s" onClick="{{extToggle}}">Cancel</button><button class="btn btn-p" onClick="{{addExt}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.userPlus}}"></path></svg>Add employee</button></div>
-        </div>
-      </sc-if>
       <div class="tbl">
         <div class="tr th" style="grid-template-columns: 1.9fr 90px 1.7fr 1.5fr 1.5fr 1.5fr 90px"><span>Name</span><span>ID</span><span>Sign-in</span><span>Portal role</span><span>Department</span><span>Entity</span><span>Status</span></div>
         <sc-for list="{{userRows}}" as="u" hint-placeholder-count="8">
@@ -1773,9 +1869,6 @@ animation:tank 22s ease-in-out infinite alternate}
           <h3 class="ct">Categories</h3>
           <div class="tagrow"><sc-for list="{{catTags}}" as="c" hint-placeholder-count="4"><span class="tag">{{c.t}}<button aria-label="Remove category" onClick="{{c.rm}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.x}}"></path></svg></button></span></sc-for></div>
           <div class="row"><input class="inp" style="flex: 1" aria-label="New category" placeholder="New category" value="{{newCat}}" onChange="{{setNewCat}}" onKeyDown="{{key_addCat}}"><button class="btn btn-s" type="button" onClick="{{addCat}}">Add</button></div>
-          <h3 class="ct" style="margin-top: 8px">Policy languages</h3>
-          <p class="cs" style="margin: 0">Translated documents are provided by the policy owner. Users choose their language when reading.</p>
-          <div class="tagrow"><sc-for list="{{langTags}}" as="c" hint-placeholder-count="4"><span class="tag" style="padding-right: 12px">{{c.t}}</span></sc-for></div>
         </div>
       </div>
       <div class="wfoot"><span></span><button class="btn btn-p" onClick="{{saveSettings}}">Save settings</button></div>
@@ -1847,6 +1940,24 @@ animation:tank 22s ease-in-out infinite alternate}
 </main>
 </div>
 
+<sc-if value="{{qm.open}}" hint-placeholder-val="{{ false }}">
+  <div class="overlay" role="dialog" aria-label="Policy quiz">
+    <div class="quizbox">
+      <div class="ch"><div><h2 class="ct">Quiz · {{qm.title}}</h2><p class="cs">{{qm.sub}}</p></div><button class="iconbtn" aria-label="Close quiz" onClick="{{qm.close}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.x}}"></path></svg></button></div>
+      <sc-if value="{{qm.asking}}">
+        <sc-for list="{{qm.qs}}" as="q" hint-placeholder-count="4">
+          <div class="qq"><b>{{q.n}}. {{q.q}}</b><div class="qopts"><sc-for list="{{q.opts}}" as="o" hint-placeholder-count="4"><button class="qopt {{o.cls}}" aria-pressed="{{o.on}}" onClick="{{o.pick}}"><span class="qletter">{{o.l}}</span><span>{{o.t}}</span></button></sc-for></div></div>
+        </sc-for>
+        <sc-if value="{{qm.err}}"><p class="err">Answer every question before submitting.</p></sc-if>
+        <div class="wfoot"><span class="cs">{{qm.answered}}</span><button class="btn btn-p" onClick="{{qm.submit}}">Submit answers</button></div>
+      </sc-if>
+      <sc-if value="{{qm.result}}">
+        <div class="qres {{qm.resCls}}"><div class="qscore">{{qm.score}}%</div><b>{{qm.resTitle}}</b><p>{{qm.resTxt}}</p></div>
+        <div class="wfoot"><span></span><div class="row"><sc-if value="{{qm.canRetry}}"><button class="btn btn-s" onClick="{{qm.retry}}">Try again now</button></sc-if><button class="btn btn-p" onClick="{{qm.close}}">{{qm.doneLbl}}</button></div></div>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
 <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><span class="toasticon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.bell}}"></path></svg></span><span>{{toast}}</span><button class="toastx" aria-label="Dismiss message" onClick="{{closeToast}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{{I.x}}"></path></svg></button></div></sc-if>
 </div>
 </template>
@@ -2229,23 +2340,24 @@ var pool=/^(Hessa|Fatima|Layla|Priya|Sara)\b/.test(n)?[PEOPLE.w_hs,PEOPLE.w_md]:
 function catCls(c){return {'Information Technology':'pc-it','Human Resources':'pc-hr','Financial':'pc-fin','Corporate':'pc-cor'}[c]||'pc-it';}
 var NAV={admin:['dashboard','library','assign','reports','admin','assistant'],owner:['dashboard','upload','assign','library','reports','assistant'],approver:['dashboard','approvals','library','assistant'],head:['dashboard','team','myassign','upload','reports','library','assistant'],employee:['dashboard','myassign','library','assistant'],external:[]};
 var PAGES={dashboard:{label:'Dashboard',icon:'grid'},library:{label:'Policy Library',icon:'book'},myassign:{label:'My Assignments',icon:'clip'},upload:{label:'My Policies & Upload',icon:'upload'},approvals:{label:'Approvals',icon:'stamp'},assign:{label:'Audience Assignment',icon:'userPlus'},team:{label:'Team Compliance',icon:'users'},reports:{label:'Reports',icon:'chart'},assistant:{label:'Policy Assistant',icon:'chat'},admin:{label:'Administration',icon:'sliders'}};
-var PSUB={library:'Browse policies by category. Open one to read it, download it or acknowledge it.',myassign:'Policies assigned to you, with status, due dates and estimated reading time.',upload:'Upload or write a policy, review it in the editor and submit it for management approval.',approvals:'Review new and updated policy versions before they are published.',assign:'Assign published policies to departments, entities, groups or individual users.',team:'Quarry Operations · acknowledgement status of internal and external team members.',reports:'Acknowledged, read and pending by policy, with exports and scheduled reports.',assistant:'Ask questions and get answers taken only from published policies, with the source shown.',admin:'Users synced from Microsoft Entra ID, email templates and application settings.'};
+var PSUB={library:'Browse policies by category. Open one to read it, download it or acknowledge it.',myassign:'Policies assigned to you, with status, due dates and estimated reading time.',upload:'Upload a document or video, or write a policy, then submit it for management approval.',approvals:'Review new and updated policy versions before they are published.',assign:'Assign published policies to departments, entities, groups or individual users.',team:'Quarry Operations · acknowledgement status of internal and external team members.',reports:'Acknowledged, read and pending by policy, with exports and scheduled reports.',assistant:'Ask questions and get answers taken only from published policies, with the source shown.',admin:'Users synced from Microsoft Entra ID, email templates and application settings.'};
 var DTITLE={admin:['Compliance Overview','Organisation-wide acknowledgement status across departments, entities and categories.'],owner:['Policy Owner Workspace','Your policies, their approval status and how your audience is progressing.'],approver:['Approvals Overview','Policy versions waiting for management approval.'],head:['Department Overview','Quarry Operations compliance, escalations and upcoming deadlines.'],employee:['My Dashboard','Your assigned policies, due dates and acknowledgement history.']};
 var POLICIES=[
-{id:'IT-001',title:'Acceptable Use of IT Assets',cat:'Information Technology',owner:'Rajesh Menon',dept:'Information Technology',ver:'3.0',eff:'01 Sep 2026',review:'01 Sep 2027',status:'Published',change:'Major',langs:'English, Arabic',mins:8,ack:91,assigned:846,purpose:'Defines how company laptops, mobile devices, email and network resources may be used.',points:['Company devices are provided for business use; limited personal use is allowed if it does not affect work.','Do not install unlicensed or unapproved software on company devices.','Report lost or stolen devices to the IT Service Desk within 24 hours.','Activity on company systems may be monitored for security purposes.']},
-{id:'IT-004',title:'Information Security & Password Policy',cat:'Information Technology',owner:'Rajesh Menon',dept:'Information Technology',ver:'2.1',eff:'15 Oct 2026',review:'15 Oct 2027',status:'Published',change:'Major',langs:'English, Arabic',mins:10,ack:76,assigned:846,purpose:'Sets the minimum controls that protect company information and user accounts.',points:['Passwords must be at least 12 characters long and must never be shared.','Multi-factor authentication is mandatory for Microsoft 365 access.','Share confidential documents only through approved company channels.','Report suspected phishing emails with the Report button in Outlook.']},
-{id:'IT-007',title:'Remote Access & VPN Policy',cat:'Information Technology',owner:'Rajesh Menon',dept:'Information Technology',ver:'1.2',eff:'—',review:'—',status:'Returned',change:'Major',langs:'English',mins:7,ack:0,assigned:0,purpose:'Sets the rules for connecting to company systems from outside the office, including contractor access.',points:['Remote access is permitted only through the company VPN.','Multi-factor authentication is required for every VPN session.','Contractor access must be sponsored by a department head and time-limited.','Public or shared computers must not be used to access company systems.']},
-{id:'IT-009',title:'Backup & Data Retention Policy',cat:'Information Technology',owner:'Rajesh Menon',dept:'Information Technology',ver:'2.0',eff:'—',review:'—',status:'Pending Approval',change:'Major',langs:'English',mins:6,ack:0,assigned:0,purpose:'Explains how business data is backed up, how long records are kept and when they are deleted.',points:['Business-critical systems are backed up daily.','Backups are retained for 90 days and tested quarterly.','Records are kept for the periods set in the retention schedule.','Personal data is deleted when it is no longer required.']},
-{id:'COR-009',title:'Data Privacy Policy',cat:'Corporate',owner:'Rajesh Menon',dept:'Information Technology',ver:'1.1',eff:'—',review:'—',status:'Draft',change:'Major',langs:'English',mins:9,ack:0,assigned:0,purpose:'Explains how personal data of employees, customers and suppliers is collected, used and protected.',points:['Collect only the personal data needed for a defined business purpose.','Store personal data only in approved company systems.','Share personal data with third parties only under a signed agreement.','Report any suspected data breach to IT within 24 hours.']},
-{id:'HR-002',title:'Annual Leave Policy',cat:'Human Resources',owner:'Fatima Al Hammadi',dept:'Human Resources',ver:'4.0',eff:'01 Jan 2026',review:'01 Jan 2027',status:'Published',change:'Major',langs:'English, Arabic, Hindi, Urdu',mins:6,ack:88,assigned:2046,purpose:'Explains annual leave entitlement, how to apply and how leave is approved.',points:['Employees are entitled to 30 calendar days of annual leave per completed year of service.','Leave requests must be submitted at least 14 days in advance and approved by the line manager.','Up to 10 unused days may be carried forward to the next year with HR approval.','Leave during peak production periods may be restricted by the Department Head.']},
-{id:'HR-007',title:'Code of Conduct',cat:'Human Resources',owner:'Fatima Al Hammadi',dept:'Human Resources',ver:'5.0',eff:'01 Oct 2026',review:'01 Oct 2027',status:'Published',change:'Major',langs:'English, Arabic, Hindi, Urdu',mins:12,ack:79,assigned:2046,purpose:'Sets out the standards of behaviour expected from every Stevin Rock employee at work and in company accommodation.',points:['Treat every colleague with respect, regardless of nationality, religion or role.','Follow all site safety instructions given by your supervisor.','Do not accept gifts or money in exchange for favours.','Report any misconduct to your supervisor or HR without fear of retaliation.']},
-{id:'HR-011',title:'Anti-Harassment & Grievance Policy',cat:'Human Resources',owner:'Fatima Al Hammadi',dept:'Human Resources',ver:'2.0',eff:'01 Nov 2026',review:'01 Nov 2027',status:'Published',change:'Major',langs:'English, Arabic, Hindi, Urdu',mins:7,ack:64,assigned:2046,purpose:'Protects employees from harassment and explains how to raise a complaint safely.',points:['Harassment, bullying or abuse of any kind is not tolerated at work or in company accommodation.','Complaints can be raised with a supervisor, the camp boss or HR.','Every complaint is investigated confidentially and fairly.','No employee will face retaliation for raising a genuine complaint.']},
+{id:'COR-012',quiz:{"pass": 100, "questions": [{"q": "Which PPE must you wear in all operational areas?", "opts": ["Safety boots only", "Hard hat, high-visibility vest and safety boots", "Gloves and goggles only", "PPE is needed only near blasting zones"], "ans": 1}, {"q": "Where should you walk on site?", "opts": ["Any route that is shorter", "Alongside the haul roads", "Inside the marked pedestrian walkways", "Wherever your supervisor is"], "ans": 2}, {"q": "A near miss happened but nobody was hurt. What should you do?", "opts": ["Nothing, as nobody was hurt", "Mention it at the next monthly meeting", "Report it to your supervisor straight away", "Post it in the team chat"], "ans": 2}, {"q": "When the emergency siren sounds, where do you go?", "opts": ["Your site’s muster point", "The site office", "Your vehicle", "The nearest exit gate"], "ans": 0}]},title:'Site Safety Induction',cat:'Corporate',owner:'Omar Farouk',dept:'Quarry Operations',ver:'1.0',eff:'01 Dec 2026',review:'01 Dec 2027',status:'Published',change:'Major',langs:'English',type:'video',file:'Site_Safety_Induction_2026.mp4',dur:'4:30',durSec:270,mins:5,ack:72,assigned:2046,purpose:'A short video induction covering the safety rules everyone must follow at Stevin Rock quarry sites.',points:['Wear the required PPE — hard hat, high-visibility vest and safety boots — in all operational areas.','Stay inside marked pedestrian walkways and keep clear of heavy vehicles and blasting zones.','Report every incident, near miss or unsafe condition to your supervisor straight away.','Know your site’s muster point and follow the emergency siren instructions.']},
+{id:'IT-001',quiz:{"pass": 80, "questions": [{"q": "Can you use a company laptop for personal tasks?", "opts": ["Never", "Yes, any time", "Limited personal use is allowed if it does not affect work", "Only at weekends"], "ans": 2}, {"q": "You need a tool that is not on the approved list. What do you do?", "opts": ["Install a free version", "Ask IT to review and approve it first", "Use a colleague’s licence", "Install it on your personal profile"], "ans": 1}, {"q": "How soon must a lost or stolen device be reported to the IT Service Desk?", "opts": ["Within 24 hours", "Within one week", "At the end of the month", "Only if it held confidential data"], "ans": 0}, {"q": "Can activity on company systems be monitored?", "opts": ["No, never", "Only with a court order", "Yes, for security purposes", "Only for managers"], "ans": 2}]},title:'Acceptable Use of IT Assets',cat:'Information Technology',owner:'Rajesh Menon',dept:'Information Technology',ver:'3.0',eff:'01 Sep 2026',review:'01 Sep 2027',status:'Published',change:'Major',langs:'English',mins:8,ack:91,assigned:846,purpose:'Defines how company laptops, mobile devices, email and network resources may be used.',points:['Company devices are provided for business use; limited personal use is allowed if it does not affect work.','Do not install unlicensed or unapproved software on company devices.','Report lost or stolen devices to the IT Service Desk within 24 hours.','Activity on company systems may be monitored for security purposes.']},
+{id:'IT-004',quiz:{pass:80,questions:[{q:'What is the minimum length for a password?',opts:['8 characters','10 characters','12 characters','16 characters'],ans:2},{q:'When is multi-factor authentication required?',opts:['Only when working from home','For all Microsoft 365 access','Only for managers','It is optional'],ans:1},{q:'How should you share a confidential document?',opts:['Personal email','A USB drive','Through approved company channels','Any cloud storage service'],ans:2},{q:'What should you do with a suspected phishing email?',opts:['Delete it straight away','Forward it to colleagues','Reply and ask who sent it','Use the Report button in Outlook'],ans:3}]},title:'Information Security & Password Policy',cat:'Information Technology',owner:'Rajesh Menon',dept:'Information Technology',ver:'2.1',eff:'15 Oct 2026',review:'15 Oct 2027',status:'Published',change:'Major',langs:'English',mins:10,ack:76,assigned:846,purpose:'Sets the minimum controls that protect company information and user accounts.',points:['Passwords must be at least 12 characters long and must never be shared.','Multi-factor authentication is mandatory for Microsoft 365 access.','Share confidential documents only through approved company channels.','Report suspected phishing emails with the Report button in Outlook.']},
+{id:'IT-007',quiz:{"pass": 80, "questions": [{"q": "How may you access company systems remotely?", "opts": ["Any secure Wi-Fi", "Only through the company VPN", "Remote desktop over the internet", "Through personal cloud storage"], "ans": 1}, {"q": "When is multi-factor authentication required for the VPN?", "opts": ["Only the first time", "Once a month", "For every VPN session", "Only for administrators"], "ans": 2}, {"q": "Who must sponsor contractor remote access?", "opts": ["Any employee", "The contractor’s own company", "A department head", "The IT intern"], "ans": 2}, {"q": "Can you use a hotel business-centre computer to read company email?", "opts": ["Yes, if you log out", "Yes, in private browsing", "No, public or shared computers must not be used", "Only for urgent email"], "ans": 2}]},title:'Remote Access & VPN Policy',cat:'Information Technology',owner:'Rajesh Menon',dept:'Information Technology',ver:'1.2',eff:'—',review:'—',status:'Returned',change:'Major',langs:'English',mins:7,ack:0,assigned:0,purpose:'Sets the rules for connecting to company systems from outside the office, including contractor access.',points:['Remote access is permitted only through the company VPN.','Multi-factor authentication is required for every VPN session.','Contractor access must be sponsored by a department head and time-limited.','Public or shared computers must not be used to access company systems.']},
+{id:'IT-009',quiz:{"pass": 80, "questions": [{"q": "How often are business-critical systems backed up?", "opts": ["Daily", "Weekly", "Monthly", "Only before upgrades"], "ans": 0}, {"q": "How long are backups kept?", "opts": ["7 days", "30 days", "90 days", "Forever"], "ans": 2}, {"q": "How often are backups tested?", "opts": ["Never", "Quarterly", "Once a year", "Only after an incident"], "ans": 1}, {"q": "When should personal data be deleted?", "opts": ["After one year, always", "When it is no longer required", "Never", "Only when the employee leaves"], "ans": 1}]},title:'Backup & Data Retention Policy',cat:'Information Technology',owner:'Rajesh Menon',dept:'Information Technology',ver:'2.0',eff:'—',review:'—',status:'Pending Approval',change:'Major',langs:'English',mins:6,ack:0,assigned:0,purpose:'Explains how business data is backed up, how long records are kept and when they are deleted.',points:['Business-critical systems are backed up daily.','Backups are retained for 90 days and tested quarterly.','Records are kept for the periods set in the retention schedule.','Personal data is deleted when it is no longer required.']},
+{id:'COR-009',quiz:{"pass": 90, "questions": [{"q": "How much personal data should you collect?", "opts": ["As much as possible", "Only what is needed for a defined business purpose", "Whatever the form allows", "Anything that may be useful later"], "ans": 1}, {"q": "Where may personal data be stored?", "opts": ["Personal laptops", "USB drives", "Only in approved company systems", "Any cloud service"], "ans": 2}, {"q": "When can personal data be shared with a third party?", "opts": ["When they ask politely", "Only under a signed agreement", "Whenever a manager agrees verbally", "Never in any case"], "ans": 1}, {"q": "You suspect a data breach. When must you report it to IT?", "opts": ["Within 24 hours", "Within a week", "Once you are certain", "At the next audit"], "ans": 0}]},title:'Data Privacy Policy',cat:'Corporate',owner:'Rajesh Menon',dept:'Information Technology',ver:'1.1',eff:'—',review:'—',status:'Draft',change:'Major',langs:'English',mins:9,ack:0,assigned:0,purpose:'Explains how personal data of employees, customers and suppliers is collected, used and protected.',points:['Collect only the personal data needed for a defined business purpose.','Store personal data only in approved company systems.','Share personal data with third parties only under a signed agreement.','Report any suspected data breach to IT within 24 hours.']},
+{id:'HR-002',title:'Annual Leave Policy',cat:'Human Resources',owner:'Fatima Al Hammadi',dept:'Human Resources',ver:'4.0',eff:'01 Jan 2026',review:'01 Jan 2027',status:'Published',change:'Major',langs:'English',mins:6,ack:88,assigned:2046,purpose:'Explains annual leave entitlement, how to apply and how leave is approved.',points:['Employees are entitled to 30 calendar days of annual leave per completed year of service.','Leave requests must be submitted at least 14 days in advance and approved by the line manager.','Up to 10 unused days may be carried forward to the next year with HR approval.','Leave during peak production periods may be restricted by the Department Head.']},
+{id:'HR-007',quiz:{"pass": 80, "questions": [{"q": "How should colleagues be treated?", "opts": ["With respect, regardless of nationality, religion or role", "Depending on seniority", "Depending on department", "Only politely in meetings"], "ans": 0}, {"q": "Whose safety instructions must you follow on site?", "opts": ["Only HSE’s", "Your supervisor’s", "Only written ones", "None if you are experienced"], "ans": 1}, {"q": "A supplier offers you money to speed up an order. What do you do?", "opts": ["Accept if it is small", "Accept and declare it later", "Refuse — gifts or money for favours are not allowed", "Share it with the team"], "ans": 2}, {"q": "Where can you report misconduct?", "opts": ["Only to the CEO", "To your supervisor or HR", "On social media", "Nowhere"], "ans": 1}]},title:'Code of Conduct',cat:'Human Resources',owner:'Fatima Al Hammadi',dept:'Human Resources',ver:'5.0',eff:'01 Oct 2026',review:'01 Oct 2027',status:'Published',change:'Major',langs:'English',mins:12,ack:79,assigned:2046,purpose:'Sets out the standards of behaviour expected from every Stevin Rock employee at work and in company accommodation.',points:['Treat every colleague with respect, regardless of nationality, religion or role.','Follow all site safety instructions given by your supervisor.','Do not accept gifts or money in exchange for favours.','Report any misconduct to your supervisor or HR without fear of retaliation.']},
+{id:'HR-011',quiz:{"pass": 80, "questions": [{"q": "Where does this policy apply?", "opts": ["Only in the office", "At work and in company accommodation", "Only during working hours", "Only on quarry sites"], "ans": 1}, {"q": "Who can you raise a complaint with?", "opts": ["Only the CEO", "A supervisor, the camp boss or HR", "Only the police", "Only a lawyer"], "ans": 1}, {"q": "How are complaints investigated?", "opts": ["Publicly", "Confidentially and fairly", "Only if there are witnesses", "By the person accused"], "ans": 1}, {"q": "Can someone be punished for raising a genuine complaint?", "opts": ["Yes, if it is not proven", "No, retaliation is not allowed", "Only if they are new", "It depends on the manager"], "ans": 1}]},title:'Anti-Harassment & Grievance Policy',cat:'Human Resources',owner:'Fatima Al Hammadi',dept:'Human Resources',ver:'2.0',eff:'01 Nov 2026',review:'01 Nov 2027',status:'Published',change:'Major',langs:'English',mins:7,ack:64,assigned:2046,purpose:'Protects employees from harassment and explains how to raise a complaint safely.',points:['Harassment, bullying or abuse of any kind is not tolerated at work or in company accommodation.','Complaints can be raised with a supervisor, the camp boss or HR.','Every complaint is investigated confidentially and fairly.','No employee will face retaliation for raising a genuine complaint.']},
 {id:'FIN-003',title:'Travel & Expense Reimbursement',cat:'Financial',owner:'Sanjay Pillai',dept:'Finance',ver:'3.2',eff:'01 Aug 2026',review:'01 Aug 2027',status:'Published',change:'Minor',langs:'English',mins:9,ack:95,assigned:312,purpose:'Explains how business travel is approved and how expenses are claimed and reimbursed.',points:['Business travel must be pre-approved by your line manager.','Submit claims with original receipts within 30 days of returning.','Per diem rates follow the Finance-approved rate table.','Personal expenses are not reimbursable.']},
-{id:'FIN-005',title:'Procurement & Delegation of Authority',cat:'Financial',owner:'Sanjay Pillai',dept:'Finance',ver:'1.4',eff:'—',review:'—',status:'Pending Approval',change:'Major',langs:'English',mins:11,ack:0,assigned:0,purpose:'Defines how goods and services are purchased and who may approve each level of spend.',points:['Purchases above AED 50,000 require three competitive quotations.','Approval limits follow the Delegation of Authority matrix.','Conflicts of interest must be declared before evaluation.','Single-source purchases require written justification.']},
-{id:'COR-001',title:'Anti-Bribery & Corruption',cat:'Corporate',owner:'Layla Haddad',dept:'Legal & Compliance',ver:'2.0',eff:'01 Jun 2026',review:'01 Jun 2027',status:'Published',change:'Major',langs:'English, Arabic, Hindi, Urdu',mins:9,ack:83,assigned:2046,purpose:'Prohibits bribery in any form and sets controls for gifts, hospitality and third parties.',points:['Do not offer, give or accept bribes or facilitation payments.','Declare gifts above AED 500 in the Gifts & Hospitality Register.','Complete due diligence before engaging new suppliers or agents.','Report concerns confidentially through the whistleblowing channel.']},
-{id:'COR-006',title:'Sustainability & Environmental Policy',cat:'Corporate',owner:'Ahmed Saeed',dept:'HSE',ver:'1.0',eff:'01 Nov 2026',review:'01 Nov 2027',status:'Published',change:'Major',langs:'English, Arabic',mins:6,ack:58,assigned:128,purpose:'States our commitment to responsible quarrying and the environmental controls applied at every site.',points:['Minimise dust, noise and water use at all quarry sites.','Segregate and recycle waste in line with the site environmental plan.','Report environmental incidents to HSE immediately.','Sustainability Champions lead awareness at each site.']}
+{id:'FIN-005',quiz:{"pass": 80, "questions": [{"q": "Purchases above what amount need three competitive quotations?", "opts": ["AED 5,000", "AED 20,000", "AED 50,000", "AED 100,000"], "ans": 2}, {"q": "What sets each person’s approval limit?", "opts": ["Their job grade alone", "The Delegation of Authority matrix", "The supplier", "The purchase value only"], "ans": 1}, {"q": "When must a conflict of interest be declared?", "opts": ["After the contract is signed", "Before the evaluation", "Only if asked", "Never"], "ans": 1}, {"q": "What does a single-source purchase require?", "opts": ["Nothing extra", "Written justification", "A verbal OK", "Three quotations anyway"], "ans": 1}]},title:'Procurement & Delegation of Authority',cat:'Financial',owner:'Sanjay Pillai',dept:'Finance',ver:'1.4',eff:'—',review:'—',status:'Pending Approval',change:'Major',langs:'English',mins:11,ack:0,assigned:0,purpose:'Defines how goods and services are purchased and who may approve each level of spend.',points:['Purchases above AED 50,000 require three competitive quotations.','Approval limits follow the Delegation of Authority matrix.','Conflicts of interest must be declared before evaluation.','Single-source purchases require written justification.']},
+{id:'COR-001',quiz:{"pass": 80, "questions": [{"q": "Are facilitation payments allowed?", "opts": ["Yes, if small", "Yes, abroad only", "No, never", "Only with manager approval"], "ans": 2}, {"q": "Gifts above what value must be declared in the register?", "opts": ["AED 100", "AED 500", "AED 1,000", "AED 5,000"], "ans": 1}, {"q": "When is due diligence required?", "opts": ["Before engaging new suppliers or agents", "After the first invoice", "Only for overseas suppliers", "Only if the supplier asks"], "ans": 0}, {"q": "How can you report a bribery concern confidentially?", "opts": ["Through the whistleblowing channel", "In the team chat", "By email to all staff", "You cannot"], "ans": 0}]},title:'Anti-Bribery & Corruption',cat:'Corporate',owner:'Layla Haddad',dept:'Legal & Compliance',ver:'2.0',eff:'01 Jun 2026',review:'01 Jun 2027',status:'Published',change:'Major',langs:'English',mins:9,ack:83,assigned:2046,purpose:'Prohibits bribery in any form and sets controls for gifts, hospitality and third parties.',points:['Do not offer, give or accept bribes or facilitation payments.','Declare gifts above AED 500 in the Gifts & Hospitality Register.','Complete due diligence before engaging new suppliers or agents.','Report concerns confidentially through the whistleblowing channel.']},
+{id:'COR-006',quiz:{"pass": 80, "questions": [{"q": "What should be minimised at all quarry sites?", "opts": ["Dust, noise and water use", "Only electricity", "Only fuel", "Only paper"], "ans": 0}, {"q": "How should waste be handled?", "opts": ["Put everything in one skip", "Segregate and recycle per the site environmental plan", "Burn it on site", "Leave it for contractors"], "ans": 1}, {"q": "Who do you report an environmental incident to?", "opts": ["HSE, immediately", "Finance, monthly", "Nobody if it is small", "Your family"], "ans": 0}, {"q": "Who leads sustainability awareness at each site?", "opts": ["Sustainability Champions", "The CEO", "Security guards", "External auditors"], "ans": 0}]},title:'Sustainability & Environmental Policy',cat:'Corporate',owner:'Ahmed Saeed',dept:'HSE',ver:'1.0',eff:'01 Nov 2026',review:'01 Nov 2027',status:'Published',change:'Major',langs:'English',mins:6,ack:58,assigned:128,purpose:'States our commitment to responsible quarrying and the environmental controls applied at every site.',points:['Minimise dust, noise and water use at all quarry sites.','Segregate and recycle waste in line with the site environmental plan.','Report environmental incidents to HSE immediately.','Sustainability Champions lead awareness at each site.']}
 ];
-var ASSIGN={employee:{'IT-001':{st:'Completed',due:'30 Sep 2026',done:'12 Sep 2026',prog:100},'HR-007':{st:'Completed',due:'31 Oct 2026',done:'08 Oct 2026',prog:100},'FIN-003':{st:'Completed',due:'31 Aug 2026',done:'20 Aug 2026',prog:100},'HR-002':{st:'In Progress',due:'21 Dec 2026',prog:40},'IT-004':{st:'Not Started',due:'14 Dec 2026',prog:0},'COR-001':{st:'Overdue',due:'30 Nov 2026',prog:0},'HR-011':{st:'Not Started',due:'01 Jan 2027',prog:0}},head:{'IT-001':{st:'Completed',due:'30 Sep 2026',done:'10 Sep 2026',prog:100},'HR-007':{st:'Completed',due:'31 Oct 2026',done:'03 Oct 2026',prog:100},'COR-001':{st:'Completed',due:'30 Jun 2026',done:'12 Jun 2026',prog:100},'IT-004':{st:'In Progress',due:'14 Dec 2026',prog:60},'HR-011':{st:'Not Started',due:'01 Jan 2027',prog:0}}};
+var ASSIGN={employee:{'COR-012':{st:'Not Started',due:'24 Dec 2026',prog:0},'IT-001':{st:'Completed',due:'30 Sep 2026',done:'12 Sep 2026',prog:100},'HR-007':{st:'Completed',due:'31 Oct 2026',done:'08 Oct 2026',prog:100},'FIN-003':{st:'Completed',due:'31 Aug 2026',done:'20 Aug 2026',prog:100},'HR-002':{st:'In Progress',due:'21 Dec 2026',prog:40},'IT-004':{st:'Not Started',due:'14 Dec 2026',prog:0},'COR-001':{st:'Overdue',due:'30 Nov 2026',prog:0},'HR-011':{st:'Not Started',due:'01 Jan 2027',prog:0}},head:{'IT-001':{st:'Completed',due:'30 Sep 2026',done:'10 Sep 2026',prog:100},'HR-007':{st:'Completed',due:'31 Oct 2026',done:'03 Oct 2026',prog:100},'COR-001':{st:'Completed',due:'30 Jun 2026',done:'12 Jun 2026',prog:100},'IT-004':{st:'In Progress',due:'14 Dec 2026',prog:60},'HR-011':{st:'Not Started',due:'01 Jan 2027',prog:0}}};
 var QUEUE=[
 {id:'AP-1042',pid:'FIN-005',ver:'1.4',change:'Major',by:'Sanjay Pillai',on:'03 Dec 2026',wait:4,status:'Pending',summary:'Raises the three-quotation threshold and aligns approval limits with the revised Delegation of Authority matrix.',added:['Purchases above AED 50,000 require three competitive quotations.','Single-source purchases require written justification.'],removed:['Purchases above AED 25,000 require three competitive quotations.']},
 {id:'AP-1043',pid:'IT-009',ver:'2.0',change:'Major',by:'Rajesh Menon',on:'04 Dec 2026',wait:3,status:'Pending',summary:'Extends backup retention from 30 to 90 days and adds quarterly restore tests.',added:['Backups are retained for 90 days and tested quarterly.'],removed:['Backups are retained for 30 days.']},
@@ -2263,7 +2375,7 @@ var ASLOG=[{pols:'Information Security & Password Policy v2.1',aud:'All internal
 var TEAM=[{n:'Mohammed Rafiq',id:'40217',type:'External',site:'Al Ghail Quarry',as:4,done:1,over:0,last:'05 Dec 2026'},{n:'Abdul Rahman',id:'40122',type:'External',site:'Al Ghail Quarry',as:4,done:1,over:2,last:'18 Nov 2026'},{n:'Venkatesh Rao',id:'40310',type:'External',site:'Khor Khowair Quarry',as:4,done:4,over:0,last:'02 Dec 2026'},{n:'Shahid Iqbal',id:'40455',type:'External',site:'Kadra Quarry',as:4,done:0,over:3,last:'—'},{n:'Ramesh Thapa',id:'40561',type:'External',site:'Khor Khowair Quarry',as:4,done:3,over:0,last:'29 Nov 2026'},{n:'Yousef Al Marzooqi',id:'SR-10611',type:'Internal',site:'Al Ghail Quarry',as:6,done:6,over:0,last:'01 Dec 2026'},{n:'Anil Kumar',id:'SR-10734',type:'Internal',site:'Kadra Quarry',as:6,done:4,over:1,last:'26 Nov 2026'},{n:'Hamad Al Shehhi',id:'SR-10702',type:'Internal',site:'Khor Khowair Quarry',as:6,done:5,over:0,last:'04 Dec 2026'},{n:'Gopal Bhandari',id:'40688',type:'External',site:'Al Ghail Quarry',as:4,done:2,over:1,last:'21 Nov 2026'},{n:'Nasir Mahmood',id:'40702',type:'External',site:'Kadra Quarry',as:4,done:4,over:0,last:'03 Dec 2026'}];
 var ESCAL=[{n:'Anil Kumar',p:'Anti-Bribery & Corruption',d:'Day 21 reminder passed · escalated 01 Dec 2026'},{n:'Saeed Al Dhaheri',p:'Information Security & Password Policy',d:'Day 21 reminder passed · escalated 05 Dec 2026'},{n:'Hamad Al Shehhi',p:'Anti-Harassment & Grievance Policy',d:'Day 14 reminder sent 04 Dec 2026'},{n:'Faisal Al Ali',p:'Code of Conduct',d:'Day 21 reminder passed · escalated 28 Nov 2026'}];
 var USERS=[{n:'Hessa Al Shamsi',id:'SR-10021',type:'Internal · SSO',role:'System Administrator',dept:'Human Resources',ent:'Head Office – RAK',st:'Active'},{n:'Rajesh Menon',id:'SR-10388',type:'Internal · SSO',role:'Policy Owner',dept:'Information Technology',ent:'Head Office – RAK',st:'Active'},{n:'Khalid Al Nuaimi',id:'SR-10002',type:'Internal · SSO',role:'Approver',dept:'Management',ent:'Head Office – RAK',st:'Active'},{n:'Omar Farouk',id:'SR-10145',type:'Internal · SSO',role:'Department Head',dept:'Quarry Operations',ent:'Al Ghail Quarry',st:'Active'},{n:'Fatima Al Hammadi',id:'SR-10077',type:'Internal · SSO',role:'Policy Owner',dept:'Human Resources',ent:'Head Office – RAK',st:'Active'},{n:'Sanjay Pillai',id:'SR-10412',type:'Internal · SSO',role:'Policy Owner',dept:'Finance',ent:'Head Office – RAK',st:'Active'},{n:'Layla Haddad',id:'SR-10530',type:'Internal · SSO',role:'Policy Owner',dept:'Legal & Compliance',ent:'Head Office – RAK',st:'Active'},{n:'Priya Nair',id:'SR-11290',type:'Internal · SSO',role:'Employee',dept:'Finance',ent:'Head Office – RAK',st:'Active'},{n:'Mohammed Rafiq',id:'40217',type:'External · Employee ID',role:'Employee',dept:'Quarry Operations',ent:'Al Ghail Quarry',st:'Active'},{n:'Abdul Karim',id:'40388',type:'External · Employee ID',role:'Employee',dept:'Crushing & Processing',ent:'Khor Khowair Quarry',st:'Active'},{n:'Suresh Kumar',id:'41022',type:'External · Employee ID',role:'Employee',dept:'Logistics & Fleet',ent:'Kadra Quarry',st:'Active'},{n:'Imran Siddiqui',id:'40875',type:'External · Employee ID',role:'Employee',dept:'Maintenance',ent:'Khor Khowair Quarry',st:'Inactive'}];
-var NOTIFS={admin:[{t:'Day 14 reminders sent to 214 users',time:'Today, 08:00',icon:'mail',tone:'t-b'},{t:'Weekly pending reports emailed to 9 Department Heads',time:'Mon 07 Dec, 07:30',icon:'users',tone:'t-a'},{t:'Entra ID sync completed · 3 new users',time:'Today, 06:00',icon:'refresh',tone:'t-g'},{t:'Scheduled report “Weekly compliance summary” delivered',time:'Mon 07 Dec, 08:00',icon:'chart',tone:'t-n'}],owner:[{t:'IT-007 v1.2 was returned with comments by Khalid Al Nuaimi',time:'29 Nov 2026',icon:'alert',tone:'t-r'},{t:'IT-009 v2.0 is awaiting management approval',time:'04 Dec 2026',icon:'clock',tone:'t-a'},{t:'Information Security & Password Policy reached 76% completion',time:'Today',icon:'chart',tone:'t-g'}],approver:[{t:'3 policy versions are awaiting your approval',time:'Today',icon:'stamp',tone:'t-a'},{t:'FIN-005 v1.4 submitted by Sanjay Pillai',time:'03 Dec 2026',icon:'file',tone:'t-b'}],head:[{t:'Weekly pending report: 41 external users in Quarry Operations',time:'Mon 07 Dec, 07:30',icon:'users',tone:'t-a'},{t:'4 escalations for overdue acknowledgements',time:'This week',icon:'alert',tone:'t-r'},{t:'Reminder: Information Security & Password Policy is due 14 Dec',time:'Today',icon:'clock',tone:'t-b'}],employee:[{t:'Overdue: Anti-Bribery & Corruption (due 30 Nov)',time:'Escalated to your manager',icon:'alert',tone:'t-r'},{t:'Reminder (Day 7): Information Security & Password Policy',time:'Today, 08:00',icon:'mail',tone:'t-a'},{t:'New policy assigned: Anti-Harassment & Grievance Policy',time:'02 Dec 2026',icon:'file',tone:'t-b'}],external:[]};
+var NOTIFS={admin:[{t:'Day 14 reminders sent to 214 users',time:'Today, 08:00',icon:'mail',tone:'t-b'},{t:'Weekly pending reports emailed to 9 Department Heads',time:'Mon 07 Dec, 07:30',icon:'users',tone:'t-a'},{t:'Entra ID sync completed · 3 new users',time:'Today, 06:00',icon:'refresh',tone:'t-g'},{t:'Scheduled report “Weekly compliance summary” delivered',time:'Mon 07 Dec, 08:00',icon:'chart',tone:'t-n'}],owner:[{t:'IT-007 v1.2 was returned with comments by Khalid Al Nuaimi',time:'29 Nov 2026',icon:'alert',tone:'t-r'},{t:'IT-009 v2.0 is awaiting management approval',time:'04 Dec 2026',icon:'clock',tone:'t-a'},{t:'Information Security & Password Policy reached 76% completion',time:'Today',icon:'chart',tone:'t-g'}],approver:[{t:'3 policy versions are awaiting your approval',time:'Today',icon:'stamp',tone:'t-a'},{t:'FIN-005 v1.4 submitted by Sanjay Pillai',time:'03 Dec 2026',icon:'file',tone:'t-b'}],head:[{t:'Quiz retake request from Anil Kumar · Information Security & Password Policy',time:'05 Dec 2026',icon:'clip',tone:'t-a'},{t:'Weekly pending report: 41 external users in Quarry Operations',time:'Mon 07 Dec, 07:30',icon:'users',tone:'t-a'},{t:'4 escalations for overdue acknowledgements',time:'This week',icon:'alert',tone:'t-r'},{t:'Reminder: Information Security & Password Policy is due 14 Dec',time:'Today',icon:'clock',tone:'t-b'}],employee:[{t:'Overdue: Anti-Bribery & Corruption (due 30 Nov)',time:'Escalated to your manager',icon:'alert',tone:'t-r'},{t:'Reminder (Day 7): Information Security & Password Policy',time:'Today, 08:00',icon:'mail',tone:'t-a'},{t:'New policy assigned: Anti-Harassment & Grievance Policy',time:'02 Dec 2026',icon:'file',tone:'t-b'}],external:[]};
 var ACTIVITY=[{t:'Priya Nair acknowledged Code of Conduct v5.0',time:'12 min ago',icon:'checkCircle',tone:'t-g'},{t:'38 external users at Al Ghail Quarry acknowledged with Employee ID sign-in',time:'Today, 07:15',icon:'id',tone:'t-g'},{t:'Day 14 reminders sent to 214 users',time:'Today, 08:00',icon:'mail',tone:'t-b'},{t:'IT-009 v2.0 submitted for approval by Rajesh Menon',time:'04 Dec 2026',icon:'send',tone:'t-a'},{t:'Escalations sent to 9 reporting managers',time:'05 Dec 2026',icon:'alert',tone:'t-r'},{t:'Entra ID sync completed · 3 new users',time:'Today, 06:00',icon:'refresh',tone:'t-n'}];
 var RELATED={'Information Technology':[{n:'IT Service Desk Procedure',t:'PDF',s:'420 KB'},{n:'Device Request Form',t:'DOCX',s:'86 KB'},{n:'Information Classification Standard',t:'PDF',s:'610 KB'}],'Human Resources':[{n:'Employee Handbook 2026',t:'PDF',s:'2.4 MB'},{n:'Leave Application Form',t:'DOCX',s:'64 KB'},{n:'Grievance Reporting Form',t:'PDF',s:'120 KB'}],'Financial':[{n:'Expense Claim Form',t:'XLSX',s:'48 KB'},{n:'Per Diem Rates 2026',t:'PDF',s:'210 KB'},{n:'Delegation of Authority Matrix',t:'PDF',s:'330 KB'}],'Corporate':[{n:'Whistleblowing Procedure',t:'PDF',s:'280 KB'},{n:'Gifts & Hospitality Register Guide',t:'PDF',s:'190 KB'},{n:'Site Environmental Management Plan',t:'PDF',s:'1.1 MB'}]};
 var ACKS=[{n:'Priya Nair',d:'Finance · Head Office',t:'05 Dec 2026, 10:42',m:'Microsoft 365 SSO'},{n:'Mohammed Rafiq',d:'Quarry Operations · Al Ghail',t:'05 Dec 2026, 07:15',m:'Employee ID sign-in'},{n:'Hamad Al Shehhi',d:'Quarry Operations · Khor Khowair',t:'04 Dec 2026, 16:08',m:'Microsoft 365 SSO'},{n:'Venkatesh Rao',d:'Quarry Operations · Khor Khowair',t:'02 Dec 2026, 06:50',m:'Employee ID sign-in'},{n:'Sara Al Mazrouei',d:'Human Resources · Head Office',t:'01 Dec 2026, 09:31',m:'Microsoft 365 SSO'}];
@@ -2304,15 +2416,17 @@ var KIOSK_IMG="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/s
 function extDir(st){return USERS.filter(function(u){return u.type.indexOf('External')===0;}).concat(st.extUsers||[]).map(function(u){return Object.assign({mgr:EXT_MGR[u.id]||''},u);});}
 function signOk(typed,name){var n=function(x){return String(x||'').trim().replace(/\s+/g,' ').toLowerCase();};return !!n(typed)&&n(typed)===n(name);}
 function kCert(u,pol,when){var d=KDOC[pol];return {name:u.n,title:d.en.title,ver:d.ver,date:when,cid:'SR-ACK-'+pol.replace('-','')+'-'+u.id,method:'Employee ID '+u.id};}
-function blankUp(){return {method:'upload',file:'',editId:null,title:'',cat:'Information Technology',dept:'Information Technology',ver:'1.0',change:'Major',eff:'2027-01-01',lang:'English',trans:{},edLang:'English',body:'',err:''};}
+function blankUp(){return {method:'upload',file:'',editId:null,title:'',cat:'Information Technology',dept:'Information Technology',ver:'1.0',change:'Major',eff:'2027-01-01',lang:'English',trans:{},edLang:'English',dur:'',durSec:0,quizOn:false,qpass:80,qs:[blankQ()],body:'',err:''};}
+function blankQ(){return {q:'',opts:['','','',''],ans:0};}
 function docText(p){return 'PURPOSE\n'+p.purpose+'\n\nPOLICY STATEMENTS\n'+p.points.map(function(x,i){return (i+1)+'. '+x;}).join('\n');}
 function parseBody(b){var lines=String(b).split('\n').map(function(l){return l.trim();}).filter(Boolean);var pts=[];var purpose='';for(var i=0;i<lines.length;i++){var m=lines[i].match(/^\d+[.)]\s*(.+)$/);if(m)pts.push(m[1]);else if(!purpose&&!/^[A-Z\s&]+$/.test(lines[i]))purpose=lines[i];}if(!pts.length)pts=lines.slice(1,5);return {purpose:purpose||lines[0]||'',points:pts};}
 class Component extends DCLogic {
 constructor(...a){
 super(...a);
-this.state={role:'admin',page:'dashboard',view:null,tab:'content',readPct:0,ackChecked:false,
+this.state={role:'admin',page:'dashboard',view:null,tab:'content',readPct:0,ackChecked:false,quiz:{'employee|COR-001':{used:2,allowed:5,passed:false,last:50},'employee|HR-002':{used:0,allowed:5,passed:false,last:null}},quizOpen:null,qAns:{},qRes:null,qErr:false,qReq:'',qReqErr:false,
+retakes:[{id:'RT-102',n:'Anil Kumar',key:'team|SR-10734|IT-004',pid:'IT-004',used:5,last:50,on:'05 Dec 2026',reason:'I misread the questions on multi-factor authentication. I have re-read the policy and would like one more attempt.',status:'Pending'},{id:'RT-101',n:'Hamad Al Shehhi',key:'team|SR-10702|IT-004',pid:'IT-004',used:5,last:75,on:'02 Dec 2026',reason:'My connection dropped during the last attempt.',status:'Approved',decidedOn:'03 Dec 2026'}],
 policies:POLICIES.map(function(p){return Object.assign({},p);}),assign:JSON.parse(JSON.stringify(ASSIGN)),favs:{'IT-001':true,'HR-002':true},
-lib:{q:'',cat:'All',status:'All',sort:'title'},notifOpen:false,toast:'',cert:null,helpful:{},
+lib:{q:'',cat:'All',status:'All',sort:'title',fmt:'All formats'},notifOpen:false,toast:'',cert:null,helpful:{},
 f:{dept:'All',entity:'All',cat:'All',status:'All',period:'6M'},ownerQ:'',
 queue:QUEUE.map(function(q){return Object.assign({},q);}),qSel:'AP-1042',qFilter:'Pending',comment:'',commentErr:false,
 as:{step:1,pols:{},mode:'dept',targets:{},excl:{},date:'2026-12-07',due:30,notify:true,r7:true,r14:true,r21:true,esc:true,q:''},
@@ -2333,11 +2447,12 @@ this.setMsgRef=(el)=>{this.msgEl=el;};
 this.onDocScroll=(e)=>{this.measureDoc(e.currentTarget);};
 this.onKScroll=(e)=>{this.measureK(e.currentTarget);};
 }
-componentWillUnmount(){clearTimeout(this.tt);}
+componentWillUnmount(){clearTimeout(this.tt);clearInterval(this.vt);}
+vTick(){this.setState(function(s){if(!s.vPlaying)return null;var p=s.policies.find(function(x){return x.id===s.view;});if(!p||p.type!=='video')return {vPlaying:false};var pos=Math.min(p.durSec,(s.vPos||0)+1);var pct=Math.round(pos/p.durSec*100);return {vPos:pos,readPct:Math.max(s.readPct,pct>=97?100:pct),vPlaying:pos<p.durSec};});}
 pageSig(st){var w=st.wiz||{};return [st.role,st.page,JSON.stringify(st.view),st.tab,st.adminTab,st.k&&st.k.step,st.k&&st.k.pol,w.step].join('|');}
 replayEnter(){try{document.querySelectorAll('.wrap,.kiosk').forEach(function(el){el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter');});}catch(e){}}
 replaySide(){try{var el=document.querySelector('.sidepanel');if(el){el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter');}}catch(e){}}
-componentDidMount(){this.replayEnter();this.replaySide();}
+componentDidMount(){this.replayEnter();this.replaySide();this.vt=setInterval(()=>{if(this.state.vPlaying)this.vTick();},1000);}
 componentDidUpdate(pp,ps){if(this.msgEl&&ps.msgs!==this.state.msgs){this.msgEl.scrollTop=this.msgEl.scrollHeight;}if(this.pageSig(ps)!==this.pageSig(this.state))this.replayEnter();if(ps.role!==this.state.role)this.replaySide();}
 measureDoc(el){el=el||this.docEl;if(!el)return;var pct=el.scrollHeight<=el.clientHeight+4?100:Math.round((el.scrollTop+el.clientHeight)/el.scrollHeight*100);if(pct>=97)pct=100;if(pct>this.state.readPct)this.setState({readPct:pct});}
 measureK(el){el=el||this.kEl;if(!el)return;var pct=el.scrollHeight<=el.clientHeight+4?100:Math.round((el.scrollTop+el.clientHeight)/el.scrollHeight*100);if(pct>=96)pct=100;if(pct>this.state.k.read)this.patch('k',{read:pct});}
@@ -2346,23 +2461,29 @@ patch(k,o){this.setState((s)=>({[k]:Object.assign({},s[k],o)}));}
 openPolicy(id){
 this.setState((s)=>{var a=s.assign[s.role];var assign=s.assign;
 if(a&&a[id]&&a[id].st==='Not Started'){var na=Object.assign({},a);na[id]=Object.assign({},a[id],{st:'In Progress',prog:10});assign=Object.assign({},s.assign);assign[s.role]=na;}
-return {view:id,tab:'content',readPct:0,ackChecked:false,notifOpen:false,assign:assign};});
+return {view:id,tab:'content',readPct:0,ackChecked:false,notifOpen:false,vPlaying:false,vPos:0,assign:assign};});
 if(this.docEl)this.docEl.scrollTop=0;setTimeout(()=>this.measureDoc(),30);
 }
 toggleFav(id){var favs=Object.assign({},this.state.favs);var on=!favs[id];if(on)favs[id]=true;else delete favs[id];this.setState({favs:favs});this.toast(on?'Added to favourites':'Removed from favourites');}
 showCert(id){var s=this.state,R=ROLES[s.role],p=s.policies.find(function(x){return x.id===id;});var a=(s.assign[s.role]||{})[id]||{};
 this.setState({cert:{name:R.name,title:p.title,ver:p.ver,date:a.done||TODAY,cid:'SR-ACK-'+p.id.replace('-','')+'-'+R.init+'26',method:R.auth}});}
-doAck(){var s=this.state,id=s.view;if(s.readPct<97||!s.ackChecked)return;var a=Object.assign({},s.assign[s.role]);a[id]=Object.assign({},a[id],{st:'Completed',prog:100,done:TODAY});var assign=Object.assign({},s.assign);assign[s.role]=a;
+doAck(){var s=this.state,id=s.view;if(s.readPct<97||!s.ackChecked)return;var qp0=s.policies.find(function(x){return x.id===id;});if(qp0&&qp0.quiz&&!((s.quiz||{})[s.role+'|'+id]||{}).passed)return;var a=Object.assign({},s.assign[s.role]);a[id]=Object.assign({},a[id],{st:'Completed',prog:100,done:TODAY});var assign=Object.assign({},s.assign);assign[s.role]=a;
 this.setState({assign:assign});var p=s.policies.find(function(x){return x.id===id;});this.toast('Acknowledged: '+p.title+' v'+p.ver);}
 startEdit(id){var p=this.state.policies.find(function(x){return x.id===id;});var parts=p.ver.split('.');var nv=(p.status==='Published')?parts[0]+'.'+(Number(parts[1])+1):p.ver;
-var mm=p.eff;this.setState({page:'upload',view:null,up:{method:'write',file:'',editId:id,title:p.title,cat:p.cat,dept:p.dept,ver:nv,change:p.status==='Published'?'Minor':'Major',eff:'2027-01-01',lang:p.langs,trans:{},edLang:'English',body:docText(p),err:''}});}
+var mm=p.eff;this.setState({page:'upload',view:null,up:{quizOn:!!p.quiz,qpass:p.quiz?p.quiz.pass:80,qs:p.quiz?JSON.parse(JSON.stringify(p.quiz.questions)):[blankQ()],method:p.type==='video'?'video':'write',file:p.type==='video'?p.file:'',dur:p.dur||'',durSec:p.durSec||0,editId:id,title:p.title,cat:p.cat,dept:p.dept,ver:nv,change:p.status==='Published'?'Minor':'Major',eff:'2027-01-01',lang:p.langs,trans:{},edLang:'English',body:docText(p),err:''}});}
 submitUp(asDraft){var s=this.state,u=s.up,R=ROLES[s.role];
 if(!u.title.trim()){this.patch('up',{err:'Enter a policy title before saving.'});return;}
-if(!u.body.trim()){this.patch('up',{err:'Add the policy content in the editor before saving.'});return;}
-var parsed=parseBody(u.body);var words=u.body.trim().split(/\s+/).length;var policies=s.policies.slice();var id=u.editId;var status=asDraft?'Draft':'Pending Approval';
-if(id){policies=policies.map(function(p){if(p.id!==id)return p;var ch={title:u.title,cat:u.cat,dept:u.dept,ver:u.ver,change:u.change,purpose:parsed.purpose,points:parsed.points};if(p.status!=='Published')ch.status=status;return Object.assign({},p,ch);});}
+var isV=u.method==='video';
+if(u.quizOn){for(var qi=0;qi<u.qs.length;qi++){var qq=u.qs[qi];var filled=qq.opts.filter(function(o){return o.trim();}).length;
+if(!qq.q.trim()){this.patch('up',{err:'Quiz question '+(qi+1)+' needs the question text.'});return;}
+if(filled<2){this.patch('up',{err:'Quiz question '+(qi+1)+' needs at least two answer options.'});return;}
+if(!qq.opts[qq.ans].trim()){this.patch('up',{err:'Mark the correct answer for quiz question '+(qi+1)+'.'});return;}}}
+var quizObj=u.quizOn?{pass:Number(u.qpass),questions:u.qs.map(function(q){return {q:q.q.trim(),opts:q.opts.map(function(o){return o.trim();}),ans:q.ans};})}:null;if(isV&&!u.file){this.patch('up',{err:'Upload the policy video before saving.'});return;}
+if(!isV&&!u.body.trim()){this.patch('up',{err:'Add the policy content in the editor before saving.'});return;}
+var parsed=u.body.trim()?parseBody(u.body):{purpose:'',points:[]};if(isV&&!parsed.points.length)parsed.points=['Watch the full video before acknowledging.'];var words=u.body.trim()?u.body.trim().split(/\s+/).length:0;var vx=isV?{type:'video',file:u.file,dur:u.dur,durSec:u.durSec}:{type:'document'};var policies=s.policies.slice();var id=u.editId;var status=asDraft?'Draft':'Pending Approval';
+if(id){policies=policies.map(function(p){if(p.id!==id)return p;var ch=Object.assign({quiz:quizObj,title:u.title,cat:u.cat,dept:u.dept,ver:u.ver,change:u.change,purpose:parsed.purpose,points:parsed.points},vx);if(isV)ch.mins=Math.max(1,Math.ceil(u.durSec/60));if(p.status!=='Published')ch.status=status;return Object.assign({},p,ch);});}
 else{var pre={'Information Technology':'IT','Human Resources':'HR','Financial':'FIN','Corporate':'COR'}[u.cat]||'POL';id=pre+'-0'+(20+policies.length);
-policies.push({id:id,title:u.title,cat:u.cat,owner:R.name,dept:u.dept,ver:u.ver,eff:'—',review:'—',status:status,change:u.change,langs:u.lang,mins:Math.max(3,Math.round(words/180)),ack:0,assigned:0,purpose:parsed.purpose,points:parsed.points});}
+policies.push({id:id,title:u.title,cat:u.cat,owner:R.name,dept:u.dept,ver:u.ver,eff:'—',review:'—',status:status,change:u.change,langs:u.lang,quiz:quizObj,type:vx.type,file:vx.file,dur:vx.dur,durSec:vx.durSec,mins:isV?Math.max(1,Math.ceil(u.durSec/60)):Math.max(3,Math.round(words/180)),ack:0,assigned:0,purpose:parsed.purpose,points:parsed.points});}
 var queue=s.queue;
 if(!asDraft){queue=[{id:'AP-'+(1045+s.queue.length),pid:id,ver:u.ver,change:u.change,by:R.name,on:TODAY,wait:0,status:'Pending',summary:u.change==='Major'?'Major change — once published, assigned users will be asked to acknowledge again.':'Minor change — wording only; no re-acknowledgement required.',added:parsed.points.slice(0,2),removed:[]}].concat(s.queue.filter(function(q){return !(q.pid===id&&q.status==='Pending');}));}
 this.setState({policies:policies,queue:queue,up:blankUp()});
@@ -2401,7 +2522,7 @@ var pageLabel=(PAGES[pg]||PAGES.dashboard).label;
 var pageTitle=pg==='dashboard'?(DTITLE[r]||DTITLE.admin)[0]:pageLabel;
 var pageSub=pg==='dashboard'?(DTITLE[r]||DTITLE.admin)[1]:(PSUB[pg]||'');
 var published=P.filter(function(p){return p.status==='Published';});
-var mkPol=function(p){return Object.assign({},p,{catCls:catCls(p.cat),chipCls:chip(p.status),open:function(){self.openPolicy(p.id);}});};
+var mkPol=function(p){var iv=p.type==='video';return Object.assign({},p,{hasQuiz:!!(p.quiz&&p.quiz.questions&&p.quiz.questions.length),isVideo:iv,typeLbl:iv?'Video':'Document',typeCls:iv?'tb-video':'tb-doc',typeIcon:iv?'M15 10l5-3v10l-5-3zM3 6h12v12H3z':'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6',lenTxt:(iv?p.dur+' video':p.mins+' min read')+(p.quiz?' · quiz':''),catCls:catCls(p.cat),chipCls:chip(p.status),open:function(){self.openPolicy(p.id);}});};
 var kWho=r==='external'&&s.k.step!=='login'?extDir(s).find(function(x){return x.id===s.k.who;}):null;
 var Rp=r!=='external'?R:(kWho?(kWho.id==='40217'?R:Object.assign({},R,{name:kWho.n,title:kWho.dept+' · '+kWho.ent.replace(' Quarry',''),auth:'Employee ID '+kWho.id})):Object.assign({},R,{name:'External employee',title:'Not signed in',auth:'Employee ID and password',img:KIOSK_IMG}));
 var kioskOut=r==='external'&&!kWho;
@@ -2475,14 +2596,18 @@ vals.teamSetQ=function(e){self.patch('team',{q:e.target.value});};vals.teamSetSt
 vals.teamSort={};vals.teamInd={};['n','pct','over'].forEach(function(k){vals.teamSort[k]=function(){var t=self.state.team;self.patch('team',{sort:k,dir:t.sort===k?-t.dir:(k==='n'?1:-1)});};vals.teamInd[k]=T.sort===k?(T.dir>0?'↑':'↓'):'';});
 vals.headPol=published.filter(function(p){return p.assigned>=846;}).map(function(p){var pct=Math.max(35,p.ack-14);return {title:p.title,pct:pct,bc:bc(pct)};});
 vals.escalations=ESCAL;
+var RTL=s.retakes||[];vals.retakeRows=RTL.map(function(t){var tp=getP(t.pid)||{title:t.pid};var decide=function(ok){var list=self.state.retakes.map(function(x){return x.id===t.id?Object.assign({},x,{status:ok?'Approved':'Declined',decidedOn:TODAY}):x;});var o={retakes:list};
+if(ok){var all=Object.assign({},self.state.quiz);var cur=all[t.key];if(cur)all[t.key]=Object.assign({},cur,{allowed:cur.allowed+1});o.quiz=all;}self.setState(o);self.toast(ok?'Approved: '+t.n+' can take the quiz once more':'Declined: '+t.n+' cannot retake the quiz');};
+return Object.assign({},t,{title:tp.title,av:avatarFor(t.n),pending:t.status==='Pending',done:t.status!=='Pending',chipCls:t.status==='Approved'?'chip chip-g':'chip chip-r',approve:function(){decide(true);},decline:function(){decide(false);}});});
+vals.rtPendingN=RTL.filter(function(t){return t.status==='Pending';}).length;vals.rtHasPending=vals.rtPendingN>0;vals.rtNone=RTL.length===0;
 vals.dueSoon=[['Information Security & Password Policy','14','Dec','5 days left',37,81],['Code of Conduct','18','Dec','9 days left',22,88],['Anti-Bribery & Corruption','20','Dec','11 days left',15,92]].map(function(x){var rm=(self.state.reminded||{})[x[0]];return {title:x[0],day:x[1],mon:x[2],left:x[3],pending:x[4],pct:x[5],bc:bc(x[5]),done:!!rm,lbl:rm?'Reminded':'Remind pending',remind:function(){var o=Object.assign({},self.state.reminded);o[x[0]]=true;self.setState({reminded:o});self.toast('Reminder sent to '+x[4]+' pending team members: '+x[0]);}};});vals.digestDone=s.digestDone;vals.digestLbl=s.digestDone?'Followed up':'Mark as followed up';
 vals.dlDigest=function(){self.toast('Downloaded: QuarryOps_Pending_External_07Dec2026.xlsx');};
 vals.markDigest=function(){self.setState({digestDone:true});self.toast('Weekly list marked as followed up');};
 
 /* ---------- my assignments / employee ---------- */
 var aItems=Object.keys(myA).map(function(id){var a=myA[id],p=getP(id);if(!p)return null;var rank={'Overdue':0,'In Progress':1,'Not Started':2,'Completed':3}[a.st];
-return {id:id,catCls:catCls(p.cat),title:p.title,cat:p.cat,ver:p.ver,mins:p.mins,st:a.st,chipCls:chip(a.st),due:a.due,doneOn:a.done||'',prog:a.prog,rank:rank,bc:a.st==='Completed'?'bg':(a.st==='Overdue'?'br':'ba'),tone:a.st==='Completed'?'t-g':(a.st==='Overdue'?'t-r':'t-n'),
-dueLbl:a.st==='Completed'?'Acknowledged '+a.done:'Due '+a.due,btnCls:a.st==='Completed'?'btn-s':'btn-p',btnLbl:a.st==='Completed'?'View':(a.st==='Not Started'?'Start reading':'Continue'),
+return {id:id,catCls:catCls(p.cat),title:p.title,cat:p.cat,ver:p.ver,mins:p.mins,hasQuiz:!!p.quiz,lenTxt:(p.type==='video'?p.dur+' video':p.mins+' min read')+(p.quiz?' · quiz':''),st:a.st,chipCls:chip(a.st),due:a.due,doneOn:a.done||'',prog:a.prog,rank:rank,bc:a.st==='Completed'?'bg':(a.st==='Overdue'?'br':'ba'),tone:a.st==='Completed'?'t-g':(a.st==='Overdue'?'t-r':'t-n'),
+dueLbl:a.st==='Completed'?'Acknowledged '+a.done:'Due '+a.due,btnCls:a.st==='Completed'?'btn-s':'btn-p',btnLbl:a.st==='Completed'?'View':(a.st==='Not Started'?(p.type==='video'?'Watch video':'Start reading'):'Continue'),
 open:function(){self.openPolicy(id);},cert:function(){self.showCert(id);}};}).filter(Boolean).sort(function(a,b){return a.rank-b.rank;});
 var openItems=aItems.filter(function(a){return a.st!=='Completed';});var od=aItems.find(function(a){return a.st==='Overdue';});
 vals.emp={open:openItems,noneOpen:openItems.length===0,history:aItems.filter(function(a){return a.st==='Completed';}),hasOverdue:!!od,overdueTitle:od?od.title:'',overdueDue:od?od.due:'',openOverdue:function(){if(od)self.openPolicy(od.id);}};
@@ -2512,50 +2637,95 @@ vals.guide=(GUIDE[r]||[]).map(function(x,i){return {n:i+1,t:x};});
 vals.resetDemo=function(){var st=JSON.parse(self.init);st.role=self.state.role;self.setState(st);self.toast('Demo data reset');};
 
 /* ---------- policy view ---------- */
-vals.readPct=s.readPct;vals.ackChecked=s.ackChecked;vals.setDocRef=this.setDocRef;vals.onDocScroll=this.onDocScroll;
+vals.readPct=s.readPct;vals.ackChecked=s.ackChecked;vals.qReq=s.qReq;vals.qReqErr=!!s.qReqErr;vals.setDocRef=this.setDocRef;vals.onDocScroll=this.onDocScroll;
 vals.jumpEnd=function(){if(self.docEl){self.docEl.scrollTop=self.docEl.scrollHeight;setTimeout(function(){self.measureDoc();},50);}};
-vals.closeView=function(){self.setState({view:null});};
+vals.closeView=function(){self.setState({view:null,vPlaying:false});};
+var qmp=s.quizOpen?getP(s.quizOpen):null;
+if(qmp&&qmp.quiz){var qmk=r+'|'+qmp.id;var rec=(s.quiz||{})[qmk]||{used:0,allowed:5,passed:false,last:null};var qa=s.qAns||{};var res=s.qRes;var QQ=qmp.quiz.questions;var nAns=Object.keys(qa).length;
+var closeQ=function(){self.setState({quizOpen:null,qRes:null,qAns:{},qErr:false});};
+vals.qm={open:true,title:qmp.title,sub:'Pass mark '+qmp.quiz.pass+'% · attempt '+(res?rec.used:rec.used+1)+' of '+rec.allowed,asking:!res,result:!!res,err:!!s.qErr,answered:nAns+' of '+QQ.length+' answered',close:closeQ,
+qs:QQ.map(function(q,i){return {n:i+1,q:q.q,opts:q.opts.map(function(o,j){return {t:o,l:'ABCD'[j],cls:qa[i]===j?'on':'',on:qa[i]===j?'true':'false',pick:function(){var a2=Object.assign({},self.state.qAns);a2[i]=j;self.setState({qAns:a2,qErr:false});}};}).filter(function(o){return o.t;})};}),
+submit:function(){var a3=self.state.qAns||{};if(Object.keys(a3).length<QQ.length){self.setState({qErr:true});return;}var right=QQ.filter(function(q,i){return a3[i]===q.ans;}).length;var sc=Math.round(right/QQ.length*100);var ok2=sc>=qmp.quiz.pass;
+var all=Object.assign({},self.state.quiz);var cur=all[qmk]||{used:0,allowed:5,passed:false,last:null};all[qmk]=Object.assign({},cur,{used:cur.used+1,passed:ok2,last:sc});self.setState({quiz:all,qRes:{score:sc,passed:ok2,right:right}});},
+retry:function(){self.setState({qRes:null,qAns:{},qErr:false});}};
+if(res){var lft=rec.allowed-rec.used;Object.assign(vals.qm,{score:res.score,resCls:res.passed?'ok':'bad',resTitle:res.passed?'You passed':(lft>0?'Not passed yet':'Not passed'),
+resTxt:res.passed?'You got '+res.right+' of '+QQ.length+' right. You can now confirm and acknowledge the policy.':(lft>0?'You got '+res.right+' of '+QQ.length+' right and need '+qmp.quiz.pass+'%. You have '+lft+(lft===1?' attempt':' attempts')+' left — re-read the policy before trying again.':'You have used all '+rec.allowed+' attempts. You can ask your manager for another attempt from the acknowledgement panel.'),
+canRetry:!res.passed&&lft>0,doneLbl:res.passed?'Continue to acknowledgement':'Back to the policy'});}}
+else{vals.qm={open:false,qs:[]};}
+var vpp=s.view?getP(s.view):null;var vdur=vpp&&vpp.durSec?vpp.durSec:1;var vpos=Math.min(s.vPos||0,vdur);var mmss=function(t){return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');};
+vals.vTime=mmss(vpos);vals.vPct=Math.round(vpos/vdur*100);vals.vCls=s.vPlaying?'playing':'';vals.vPlayIcon=s.vPlaying?'M7 5h3v14H7zM14 5h3v14h-3z':'M8 5v14l11-7z';vals.vPlayLbl=s.vPlaying?'Pause video':'Play video';
+vals.vCaption=vpp&&vpp.points&&(s.vPlaying||vpos>0)?(vpos>=vdur?'End of video':vpp.points[Math.min(vpp.points.length-1,Math.floor(vpos/vdur*vpp.points.length))]):'Press play to start the video';
+vals.vToggle=function(){var st=self.state;if(st.vPlaying){self.setState({vPlaying:false});}else{self.setState({vPlaying:true,vPos:(st.vPos||0)>=vdur?0:(st.vPos||0)});}};
+vals.vJump=function(){self.setState({vPos:vdur,readPct:100,vPlaying:false});};
 vals.toggleAckChk=function(e){self.setState({ackChecked:e.target.checked});};
 vals.doAck=function(){self.doAck();};
 var pvp=inView?getP(s.view):null;
-if(pvp){var tabs=['content','overview','related','versions'];if(r!=='employee')tabs.push('acks');if(r==='admin'||r==='owner')tabs.push('assigns');
+if(pvp){var tabs=['content','overview','versions'];if(r!=='employee')tabs.push('acks');if(r==='admin'||r==='owner')tabs.push('assigns');
 var TL={content:'Content',overview:'Overview',related:'Related documents',versions:'Version history',acks:'Acknowledgements',assigns:'Assignments'};var tab=tabs.indexOf(s.tab)>=0?s.tab:'content';
 var mine1=myA[pvp.id];var readDone=s.readPct>=97;var help=s.helpful[pvp.id];
-var vparts=pvp.ver.split('.').map(Number);var vers=[{ver:pvp.ver,change:pvp.change,date:pvp.eff==='—'?'Not yet published':pvp.eff,note:pvp.status==='Published'?'Current published version':pvp.status,tone:'t-g'}];
-var dates=['Mar 2026','Sep 2025','Jan 2024'],notes=['Annual review — wording clarified','Responsibilities section revised','First published version'];var mj=vparts[0],mn=vparts[1];
-for(var i=0;i<3&&(mj>1||mn>0);i++){if(mn>0){mn--;vers.push({ver:mj+'.'+mn,change:'Minor',date:dates[i],note:notes[i],tone:'t-n'});}else{mj--;vers.push({ver:mj+'.0',change:'Major',date:dates[i],note:notes[i],tone:'t-n'});}}
+var vparts=pvp.ver.split('.').map(Number);var APPR=ROLES.approver.name;var dShift=function(str,n){var d=new Date(str);if(isNaN(d))return str;d.setDate(d.getDate()-n);return fmtD(d);};
+var ev=function(who,what,when,cls){return {who:who,what:what,when:when,av:avatarFor(who),cls:cls||''};};
+var qv=s.queue.filter(function(q){return q.pid===pvp.id&&q.ver===pvp.ver;})[0];var trail=[];
+if(pvp.status==='Published'){var pubOn=qv&&qv.decidedOn?qv.decidedOn:dShift(pvp.eff,3);trail=[ev(qv?qv.by:pvp.owner,'submitted for approval',qv?qv.on:dShift(pvp.eff,12)),ev(APPR,'approved and published',pubOn,'ok')];}
+else if(pvp.status==='Pending Approval'){trail=[ev(qv?qv.by:pvp.owner,'submitted for approval',qv?qv.on:dShift(TODAY,4)),ev(APPR,'approval pending','Waiting','wait')];}
+else if(pvp.status==='Returned'){trail=[ev(qv?qv.by:pvp.owner,'submitted for approval',qv?qv.on:dShift(TODAY,9)),ev(APPR,'returned with comments',qv&&qv.decidedOn?qv.decidedOn:dShift(TODAY,6),'bad')];}
+else{trail=[ev(pvp.owner,'saved as draft',dShift(TODAY,2))];}
+var vers=[{ver:pvp.ver,change:pvp.change,date:pvp.eff==='—'?'Not yet published':pvp.eff,note:pvp.status==='Published'?'Current published version':pvp.status,tone:'t-g',trail:trail}];
+var dates=['14 Mar 2026','02 Sep 2025','15 Jan 2024'],notes=['Annual review — wording clarified','Responsibilities section revised','First published version'];var mj=vparts[0],mn=vparts[1];
+for(var i=0;i<3&&(mj>1||mn>0);i++){if(mn>0){mn--;vers.push({ver:mj+'.'+mn,change:'Minor',date:dates[i],note:notes[i],tone:'t-n',trail:[ev(pvp.owner,'submitted for approval',dShift(dates[i],10)),ev(APPR,'approved and published',dates[i],'ok')]});}else{mj--;vers.push({ver:mj+'.0',change:'Major',date:dates[i],note:notes[i],tone:'t-n',trail:[ev(pvp.owner,'submitted for approval',dShift(dates[i],10)),ev(APPR,'approved and published',dates[i],'ok')]});}}
 var acked=Math.round(pvp.assigned*pvp.ack/100);
 var aud=pvp.assigned===0?[]:(pvp.id==='COR-006'?[{aud:'Group · Sustainability Champions',users:'42',date:'01 Nov 2026',due:'01 Dec 2026',by:'Ahmed Saeed'},{aud:'Group · Site Supervisors',users:'86',date:'01 Nov 2026',due:'01 Dec 2026',by:'Ahmed Saeed'}]:(pvp.assigned===312?[{aud:'Department · Finance',users:'58',date:pvp.eff,due:addDays('2026-08-31',0),by:pvp.owner},{aud:'Department · Sales & Marketing',users:'38',date:pvp.eff,due:'31 Aug 2026',by:pvp.owner},{aud:'Group · Site Supervisors',users:'86',date:pvp.eff,due:'31 Aug 2026',by:pvp.owner},{aud:'Department · Management',users:'14',date:pvp.eff,due:'31 Aug 2026',by:pvp.owner},{aud:'Department · Maintenance (engineers)',users:'116',date:pvp.eff,due:'31 Aug 2026',by:pvp.owner}]:[{aud:pvp.assigned===846?'All internal users (Entra ID)':'All departments · internal and external',users:num(pvp.assigned),date:pvp.eff,due:'+30 days',by:pvp.owner}]));
 vals.pv=Object.assign({},pvp,{chipCls:chip(pvp.status),points:pvp.points.map(function(t){return {t:t};}),isFav:!!s.favs[pvp.id],favCls:'',favLbl:s.favs[pvp.id]?'Favourited':'Add to favourites',
-toggleFav:function(){self.toggleFav(pvp.id);},share:function(){self.toast('Link copied: policies.stevinrock.com/p/'+pvp.id);},print:function(){self.toast('Sent to printer: '+pvp.title+' v'+pvp.ver);},pdf:function(){self.toast('Downloaded: '+pvp.id+'_v'+pvp.ver+'.pdf');},cert:function(){self.showCert(pvp.id);},
+toggleFav:function(){self.toggleFav(pvp.id);},share:function(){self.toast('Link copied: policies.stevinrock.com/p/'+pvp.id);},print:function(){self.toast('Sent to printer: '+pvp.title+' v'+pvp.ver);},pdf:function(){self.toast('Downloaded: '+pvp.id+'_v'+pvp.ver+(pvp.type==='video'?'.mp4':'.pdf'));},isVideo:pvp.type==='video',isDoc:pvp.type!=='video',typeLbl:pvp.type==='video'?'Video':'Document',lenLbl:pvp.type==='video'?'Video length':'Reading time',lenVal:pvp.type==='video'?pvp.dur:pvp.mins+' min',dlLbl:pvp.type==='video'?'Download video':'Download PDF',stepLbl:pvp.type==='video'?'Watch to the end':'Read to the end',progLbl:pvp.type==='video'?'watched':'read',ackLbl:pvp.type==='video'?'I have watched and understood this policy and agree to follow it.':'I have read and understood this policy and agree to follow it.',lockLbl:pvp.type==='video'?'Watch the whole video to enable acknowledgement.':'Scroll through the policy content to enable acknowledgement.',cert:function(){self.showCert(pvp.id);},
 tabs:tabs.map(function(t){return {label:TL[t],cls:t===tab?'on':'',pick:function(){self.setState({tab:t});}};}),tContent:tab==='content',tOverview:tab==='overview',tRelated:tab==='related',tVersions:tab==='versions',tAcks:tab==='acks',tAssigns:tab==='assigns',
 assignedTxt:num(pvp.assigned),ackedTxt:num(acked),pendTxt:num(pvp.assigned-acked),acks:pvp.assigned?ACKS.map(function(a){return Object.assign({av:avatarFor(a.n,a.m.indexOf('Employee ID')===0)},a);}):[],assigns:aud.map(function(a){return Object.assign({byAv:avatarFor(a.by)},a);}),noAssigns:aud.length===0,
 related:(RELATED[pvp.cat]||[]).map(function(d){return Object.assign({},d,{open:function(){self.toast('Opening '+d.n+' ('+d.t+')');}});}),
-versions:vers.map(function(x){return Object.assign({},x,{dl:function(){self.toast('Downloaded: '+pvp.id+'_v'+x.ver+'.pdf');}});}),
+versions:vers.map(function(x){return Object.assign({},x,{dlLbl:pvp.type==='video'?'Video':'PDF',dl:function(){self.toast('Downloaded: '+pvp.id+'_v'+x.ver+(pvp.type==='video'?'.mp4':'.pdf'));}});}),
 yesCls:help==='yes'?'btn-g':'',noCls:help==='no'?'btn-p':'',helpGiven:!!help,helpYes:function(){var hh=Object.assign({},self.state.helpful);hh[pvp.id]='yes';self.setState({helpful:hh});},helpNo:function(){var hh=Object.assign({},self.state.helpful);hh[pvp.id]='no';self.setState({helpful:hh});},
 canAck:!!mine1&&mine1.st!=='Completed',isAcked:!!mine1&&mine1.st==='Completed',ackedOn:mine1?mine1.done:'',showInfo:!mine1,myDue:mine1?mine1.due:'',mySt:mine1?mine1.st:'',myChip:mine1?chip(mine1.st):'',
 s1:readDone?'ok':'',s2:(readDone&&s.ackChecked)?'ok':'',chkDisabled:!readDone,btnDisabled:!(readDone&&s.ackChecked)});}
 else{vals.pv={tabs:[],points:[],acks:[],assigns:[],related:[],versions:[]};}
+if(pvp){var qz=pvp.quiz;var hasQ=!!(qz&&qz.questions&&qz.questions.length);var qkey=r+'|'+pvp.id;var qr=(s.quiz||{})[qkey]||{used:0,allowed:5,passed:false,last:null};var qleft=qr.allowed-qr.used;
+var myReq=(s.retakes||[]).filter(function(x){return x.key===qkey;})[0];var rd=s.readPct>=97;var qpass=!hasQ||qr.passed;
+var reqPending=!!myReq&&myReq.status==='Pending';var reqDeclined=!!myReq&&myReq.status==='Declined'&&qleft<=0;
+Object.assign(vals.pv,{hasQuiz:hasQ,quizFact:hasQ?qz.questions.length+' questions · '+qz.pass+'% to pass':'None',confirmN:hasQ?'3':'2',sQ:hasQ&&qr.passed?'ok':'',
+qStatus:!hasQ?'':(qr.passed?'Passed with '+qr.last+'%':(qr.used?'Attempt '+qr.used+' of '+qr.allowed+' used · last score '+qr.last+'% · pass mark '+qz.pass+'%':(rd?qz.questions.length+' questions · pass mark '+qz.pass+'%':'Unlocks after you finish the policy'))),
+qShowStart:hasQ&&!qr.passed&&qleft>0,qStartOff:!rd,qStartLbl:qr.used?'Retake quiz ('+qleft+' left)':'Start quiz',
+qNeedReq:hasQ&&!qr.passed&&qleft<=0&&!reqPending&&!reqDeclined,qPending:hasQ&&!qr.passed&&qleft<=0&&reqPending,qDeclined:hasQ&&!qr.passed&&reqDeclined,qReqOn:myReq?(myReq.decidedOn||myReq.on):'',
+qStart:function(){self.setState({quizOpen:pvp.id,qAns:{},qRes:null,qErr:false});},
+qSetReq:function(e){self.setState({qReq:e.target.value,qReqErr:false});},
+qSendReq:function(){var why=self.state.qReq.trim();if(!why){self.setState({qReqErr:true});return;}var list=self.state.retakes||[];
+self.setState({retakes:[{id:'RT-'+(103+list.length),n:R.name,key:qkey,pid:pvp.id,used:qr.used,last:qr.last,on:TODAY,reason:why,status:'Pending'}].concat(list),qReq:'',qReqErr:false});self.toast('Request sent to your manager for another quiz attempt');},
+chkDisabled:!rd||!qpass,btnDisabled:!(rd&&s.ackChecked&&qpass),s2:(rd&&qpass&&s.ackChecked)?'ok':'',lockLbl:!rd?vals.pv.lockLbl:'Pass the quiz to enable acknowledgement.'});}
 
 /* ---------- library ---------- */
 var L=s.lib;var vis=isMgr?P:P.filter(function(p){return p.status==='Published';});var lq=L.q.toLowerCase();
 var base=vis.filter(function(p){return (!lq||(p.title+' '+p.id+' '+p.owner).toLowerCase().indexOf(lq)>=0)&&(!isMgr||L.status==='All'||p.status===L.status);});
-var items=base.filter(function(p){return L.cat==='All'||p.cat===L.cat;}).slice().sort(function(a,b){return L.sort==='ack'?a.ack-b.ack:(L.sort==='mins'?a.mins-b.mins:a.title.localeCompare(b.title));});
+var items=base.filter(function(p){return (L.cat==='All'||p.cat===L.cat)&&(!L.fmt||L.fmt==='All formats'||(L.fmt==='Videos')===(p.type==='video'));}).slice().sort(function(a,b){return L.sort==='ack'?a.ack-b.ack:(L.sort==='mins'?a.mins-b.mins:a.title.localeCompare(b.title));});
 vals.lib=L;vals.libCats=['All','Information Technology','Human Resources','Financial','Corporate'].map(function(c){return {label:c,n:c==='All'?base.length:base.filter(function(p){return p.cat===c;}).length,cls:L.cat===c?'on':'',pick:function(){self.patch('lib',{cat:c});}};});
 vals.libItems=items.map(function(p){var a=myA[p.id];var showMy=!isMgr&&r!=='head';var stl=showMy?(a?a.st:'Not assigned'):p.status;
 return Object.assign(mkPol(p),{favCls:s.favs[p.id]?'on':'',toggleFav:function(){self.toggleFav(p.id);},chipCls:chip(stl),stLbl:stl,bc:bc(p.ack),showBar:p.status==='Published'&&!showMy,foot:showMy?(a?(a.st==='Completed'?'Done '+a.done:'Due '+a.due):'For reference'):(p.status==='Published'?p.ack+'% acknowledged':'v'+p.ver+' in workflow')});});
 vals.libEmpty=items.length===0;vals.libCount='Showing '+items.length+' of '+vis.length+' policies';
-vals.setLibQ=function(e){self.patch('lib',{q:e.target.value});};vals.setLibStatus=function(e){self.patch('lib',{status:e.target.value});};vals.setLibSort=function(e){self.patch('lib',{sort:e.target.value});};
+vals.setLibQ=function(e){self.patch('lib',{q:e.target.value});};vals.setLibStatus=function(e){self.patch('lib',{status:e.target.value});};vals.setLibSort=function(e){self.patch('lib',{sort:e.target.value});};vals.setLibFmt=function(e){self.patch('lib',{fmt:e.target.value});};
 
 /* ---------- upload ---------- */
 var u=s.up;vals.up=u;vals.upHead=u.editId?'Edit '+u.editId+' · v'+u.ver:'Create a new policy';
-vals.upM={upload:u.method==='upload'?'on':'',write:u.method==='write'?'on':''};vals.upShowDrop=u.method==='upload'&&!u.file;vals.upHasFile=u.method==='upload'&&!!u.file;
+var uvid=u.method==='video';vals.upM={upload:u.method==='upload'?'on':'',video:uvid?'on':'',write:u.method==='write'?'on':''};vals.upShowDrop=u.method!=='write'&&!u.file;vals.upHasFile=u.method!=='write'&&!!u.file;
+vals.upDrop=uvid?{icon:'M15 10l5-3v10l-5-3zM3 6h12v12H3z',title:'Drop an MP4, MOV or WebM video here',sub:'Up to 500 MB. Add the key points below so readers and the Policy Assistant can find what the video covers.',done:'Uploaded · '+(u.dur||'')+' · 1080p · ready to play'}:{icon:I.upload,title:'Drop a Word or PDF file here',sub:'Up to 20 MB. The content opens in the editor so you can check it before submitting.',done:'Processed · content loaded into the editor below'};
+if(u.file&&!uvid)vals.upDrop.icon='M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6';
+vals.upEdLbl=uvid?'Key points shown with the video':'Policy content (editor)';
 vals.upChg={major:u.change==='Major'?'on':'',minor:u.change==='Minor'?'on':'',isMajor:u.change==='Major',isMinor:u.change==='Minor'};
 var wc=u.body.trim()?u.body.trim().split(/\s+/).length:0;vals.upWords=String(wc);vals.upMins=String(Math.max(1,Math.round(wc/180)));vals.upHasErr=!!u.err;
+var qbSet=function(fn){var uu=self.state.up;var qs=JSON.parse(JSON.stringify(uu.qs||[blankQ()]));fn(qs);self.patch('up',{qs:qs,err:''});};
+vals.qbOnLbl=u.quizOn?'On':'Off';vals.qbPass=String(u.qpass||80);vals.qbCount=(u.qs||[]).length+((u.qs||[]).length===1?' question':' questions')+' · 5 attempts before manager approval';
+vals.qbToggle=function(e){self.patch('up',{quizOn:e.target.checked,err:''});};vals.qbSetPass=function(e){self.patch('up',{qpass:Number(e.target.value)});};
+vals.qbAdd=function(){qbSet(function(qs){qs.push(blankQ());});};
+vals.qbQs=(u.qs||[]).map(function(q,i){return {n:i+1,q:q.q,aria:'Question '+(i+1),rmAria:'Remove question '+(i+1),only:(u.qs.length<2),setQ:function(e){var v2=e.target.value;qbSet(function(qs){qs[i].q=v2;});},remove:function(){qbSet(function(qs){qs.splice(i,1);});},
+opts:q.opts.map(function(o,j){var L='ABCD'[j];return {l:L,v:o,ph:'Option '+L,aria:'Question '+(i+1)+' option '+L,markAria:'Mark option '+L+' as the correct answer',on:q.ans===j?'true':'false',cls:q.ans===j?'on':'',mark:function(){qbSet(function(qs){qs[i].ans=j;});},set:function(e){var v2=e.target.value;qbSet(function(qs){qs[i].opts[j]=v2;});}};})};});vals.upLenTxt=uvid?(u.dur?'Video length '+u.dur:'Upload the video to see its length'):vals.upWords+' words · ~'+vals.upMins+' min read';
 vals.upSet={};['title','cat','dept','ver','eff','lang','body'].forEach(function(k){vals.upSet[k]=function(e){var o={err:''};o[k]=e.target.value;self.patch('up',o);};});
-vals.setMethodUpload=function(){self.patch('up',{method:'upload'});};vals.setMethodWrite=function(){self.patch('up',{method:'write'});};
+vals.setMethodUpload=function(){var cu=self.state.up;self.patch('up',cu.method==='video'?{method:'upload',file:'',dur:'',durSec:0}:{method:'upload'});};vals.setMethodVideo=function(){var cu=self.state.up;self.patch('up',cu.method==='video'?{}:{method:'video',file:'',dur:'',durSec:0,err:''});};vals.setMethodWrite=function(){self.patch('up',{method:'write'});};
 vals.setMajor=function(){self.patch('up',{change:'Major'});};vals.setMinor=function(){self.patch('up',{change:'Minor'});};
-vals.chooseFile=function(){var cu=self.state.up;self.patch('up',{file:'Social_Media_Policy_Draft.docx',title:cu.title||'Social Media Policy',cat:'Corporate',dept:'Management',err:'',body:'PURPOSE\nSets expectations for employees who use social media personally or on behalf of Stevin Rock.\n\nPOLICY STATEMENTS\n1. Only authorised spokespeople may post on behalf of the company.\n2. Do not share photos or videos from quarry sites without approval.\n3. Do not disclose confidential company information online.\n4. Report misleading posts about the company to Corporate Communications.'});self.toast('Document processed — review the content in the editor');};
+vals.chooseFile=function(){var cu=self.state.up;if(cu.method==='video'){self.patch('up',{file:'Site_Safety_Refresher_2027.mp4',dur:'3:45',durSec:225,title:cu.title||'Site Safety Refresher',cat:'Corporate',err:'',body:cu.body||'PURPOSE\nA short refresher on site safety for everyone working at Stevin Rock quarries.\n\nPOLICY STATEMENTS\n1. Wear the required PPE in all operational areas.\n2. Keep to marked walkways and away from moving vehicles.\n3. Report incidents and near misses straight away.'});self.toast('Video uploaded — check the key points shown with it');return;}self.patch('up',{file:'Social_Media_Policy_Draft.docx',title:cu.title||'Social Media Policy',cat:'Corporate',dept:'Management',err:'',body:'PURPOSE\nSets expectations for employees who use social media personally or on behalf of Stevin Rock.\n\nPOLICY STATEMENTS\n1. Only authorised spokespeople may post on behalf of the company.\n2. Do not share photos or videos from quarry sites without approval.\n3. Do not disclose confidential company information online.\n4. Report misleading posts about the company to Corporate Communications.'});self.toast('Document processed — review the content in the editor');};
 vals.clearFile=function(){self.patch('up',{file:''});};
 var ULANGS=['English','Arabic','Hindi','Urdu','Bengali','Malayalam','Tamil','Tagalog','Nepali','Pashto'];
 var LNAT={English:'English',Arabic:'العربية',Hindi:'हिन्दी',Urdu:'اردو',Bengali:'বাংলা',Malayalam:'മലയാളം',Tamil:'தமிழ்',Tagalog:'Tagalog',Nepali:'नेपाली',Pashto:'پښتو'};
@@ -2566,7 +2736,7 @@ var curL=selL(u).indexOf(u.edLang)>=0?u.edLang:'English';
 vals.upLangs=ULANGS.map(function(l){var on=selL(u).indexOf(l)>=0;return {name:l===LNAT[l]?l:l+' · '+LNAT[l],on:on?'true':'false',cls:on?'on':'',locked:l==='English',icon:on?'M20 6L9 17l-5-5':'M12 5v14M5 12h14',toggle:function(){var uu=self.state.up;var cur=selL(uu);var nx=on?cur.filter(function(x){return x!==l;}):ULANGS.filter(function(x){return x===l||cur.indexOf(x)>=0;});self.patch('up',{lang:nx.join(', '),edLang:on&&uu.edLang===l?'English':uu.edLang});}};});
 vals.edTabs=selL(u).map(function(l){var has=!!getB(u,l).trim();return {name:l===LNAT[l]?l:l+' · '+LNAT[l],cls:curL===l?'on':'',sel:curL===l?'true':'false',st:has?'Added':'Empty',stCls:has?'ok':'',pick:function(){self.patch('up',{edLang:l});}};});
 vals.edBody=getB(u,curL);vals.edDir=(curL==='Arabic'||curL==='Urdu'||curL==='Pashto')?'rtl':'ltr';
-vals.edPh=curL==='English'?'Write or paste the policy content here':'Write or paste the '+curL+' version of this policy here';
+vals.edPh='Write or paste the policy content here';
 vals.setEdBody=function(e){setB(curL,e.target.value);};
 vals.edHeading=function(){setB(curL,getB(self.state.up,curL)+'\n\nNEW SECTION\n');};
 vals.edPoint=function(){var b=getB(self.state.up,curL);var nn=(b.match(/^\d+\./gm)||[]).length+1;setB(curL,b+'\n'+nn+'. ');};
@@ -2580,7 +2750,7 @@ vals.qList=qList.map(function(q){var p=getP(q.pid);var stl=q.status==='Pending'?
 vals.qEmpty=qList.length===0;
 var qs=qList.find(function(q){return q.id===s.qSel;});
 if(qs){var qp=getP(qs.pid)||{};var stl2=qs.status==='Pending'?'Pending':qs.status;
-vals.qs=Object.assign({},qs,{has:true,none:false,title:qp.title,dept:qp.dept,statusLbl:stl2,chipCls:chip(stl2),changeCls:qs.change==='Major'?'chip chip-a':'chip chip-n',steps:steps(qs.status),
+vals.qs=Object.assign({},qs,{hasQuiz:!!qp.quiz,quizInfo:qp.quiz?qp.quiz.questions.length+' questions · '+qp.quiz.pass+'% to pass':'',quizQs:qp.quiz?qp.quiz.questions.map(function(x){return {q:x.q,a:x.opts[x.ans]};}):[],title:qp.title,dept:qp.dept,has:true,none:false,fmt:qp.type==='video'?'Video · '+qp.dur:'Document · '+(qp.mins||'—')+' min read',statusLbl:stl2,chipCls:chip(stl2),changeCls:qs.change==='Major'?'chip chip-a':'chip chip-n',steps:steps(qs.status),
 removed:qs.removed.map(function(t){return {t:t};}),added:qs.added.map(function(t){return {t:t};}),preview:function(){self.openPolicy(qs.pid);},
 reackNote:qs.change==='Major'?' Users will be asked to acknowledge again.':' No re-acknowledgement for a minor change.',isPending:qs.status==='Pending',isDecided:qs.status!=='Pending',
 decTone:qs.status==='Approved'?'g':'r',decIcon:qs.status==='Approved'?I.checkCircle:I.alert,comment:qs.comment||''});}
